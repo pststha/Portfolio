@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article id="top">
+  <header class="subpage-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ get_url(path='writing') }}">Writing</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.title }}</span>
+      </nav>
+
+      <div class="meta-chips">
+        <span class="tag tag--subtle">{{ page.extra.category | default(value="Note") }}</span>
+        {% if page.date %}
+          <time class="tag tag--subtle" datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+        {% endif %}
+        {% if page.extra.read_time is defined %}
+          <span class="tag tag--subtle">{{ page.extra.read_time }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="subpage-title">{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="subpage-lead">{{ page.description }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <figure class="article-hero-media" data-reveal>
+        <img
+          src="{{ get_url(path=page.extra.image | default(value='images/writing-hexagonal.svg')) }}"
+          alt="{{ page.extra.image_alt | default(value=page.title) }}"
+          width="1280"
+          height="720"
+          loading="eager"
+        >
+        {% if page.extra.image_caption is defined %}
+          <figcaption class="media-caption">{{ page.extra.image_caption }}</figcaption>
+        {% endif %}
+      </figure>
+    </div>
+
+    <div class="container article-container">
+      <div class="prose">
+        {{ page.content | safe }}
+      </div>
+
+      {% if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %}
+        <div class="article-tags">
+          <span class="eyebrow">Filed under</span>
+          <div class="tag-list">
+            {% for tag in page.taxonomies.tags %}
+              <a href="{{ get_taxonomy_url(kind='tags', name=tag) }}" class="tag tag--subtle">{{ tag }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="author-card" data-reveal>
+        <img
+          class="author-avatar"
+          src="{{ get_url(path=config.extra.avatar | default(value='images/avatar-placeholder.svg')) }}"
+          alt="{{ config.extra.avatar_alt | default(value=config.extra.author) }}"
+          width="96"
+          height="96"
+          loading="lazy"
+        >
+        <div class="author-card-body">
+          <p class="author-name">{{ config.extra.author }}</p>
+          <p class="author-role">{{ config.extra.role }} · {{ config.extra.location }}</p>
+          <p class="author-bio">{{ config.extra.summary }}</p>
+          <a href="{{ get_url(path='writing') }}" class="text-link"><span aria-hidden="true">←</span> All articles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+{% endblock content %}

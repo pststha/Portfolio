@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Samiksha Publication E-Commerce Platform Preview</title>
+  <desc id="desc">Architectural UI wireframe showing an OpenSearch query bar, faceted book catalog grid, and multi-gateway payment settlement strip.</desc>
+  <defs>
+    <pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2B3245" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="800" fill="#13161F"/>
+  <rect width="1280" height="800" fill="url(#bgGrid)"/>
+
+  <!-- Main Window Frame -->
+  <rect x="64" y="52" width="1152" height="676" rx="12" fill="#171B26" stroke="#2B3245" stroke-width="1.25"/>
+
+  <!-- Top Header Bar -->
+  <path d="M 64 64 Q 64 52 76 52 L 1204 52 Q 1216 52 1216 64 L 1216 104 L 64 104 Z" fill="#1D2230"/>
+  <line x1="64" y1="104" x2="1216" y2="104" stroke="#2B3245" stroke-width="1"/>
+  <circle cx="92" cy="78" r="4.5" fill="#2B3245"/>
+  <circle cx="108" cy="78" r="4.5" fill="#2B3245"/>
+  <circle cx="124" cy="78" r="4.5" fill="#2B3245"/>
+  <text x="150" y="82" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#E6E8EF" letter-spacing="1.2">SAMIKSHA PUBLICATION</text>
+  <text x="330" y="82" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#6E7891">/ CATALOG &amp; CHECKOUT</text>
+
+  <rect x="858" y="65" width="166" height="26" rx="5" fill="#13161F" stroke="#2B3245"/>
+  <text x="941" y="82" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#9BA4BA">NEXT.JS 15 · REACT 19</text>
+  <rect x="1036" y="65" width="156" height="26" rx="5" fill="#13161F" stroke="#4F75FF" stroke-opacity="0.55"/>
+  <text x="1114" y="82" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#9CB4FF">OPENSEARCH INDEX</text>
+
+  <!-- OpenSearch Query Bar -->
+  <rect x="88" y="124" width="1104" height="54" rx="8" fill="#13161F" stroke="#4F75FF" stroke-opacity="0.65" stroke-width="1.25"/>
+  <circle cx="116" cy="150" r="8" fill="none" stroke="#9CB4FF" stroke-width="1.75"/>
+  <line x1="122" y1="156" x2="128" y2="162" stroke="#9CB4FF" stroke-width="1.75" stroke-linecap="round"/>
+  <text x="144" y="155" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" fill="#E6E8EF">Engineering Mathematics · ISBN 978-9937 · KatEx</text>
+  <rect x="896" y="137" width="116" height="28" rx="5" fill="#1D2230" stroke="#2B3245"/>
+  <text x="954" y="155" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#9CB4FF">FUZZY: AUTO</text>
+  <rect x="1024" y="137" width="152" height="28" rx="5" fill="#1D2230" stroke="#2B3245"/>
+  <text x="1100" y="155" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#4ADE80">18ms · 1,420 HITS</text>
+
+  <!-- Left Faceted Filter Sidebar -->
+  <rect x="88" y="196" width="236" height="418" rx="8" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="110" y="226" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0" letter-spacing="1">FACETED FILTERS</text>
+  <line x1="88" y1="240" x2="324" y2="240" stroke="#2B3245" stroke-width="1"/>
+
+  <g font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="12">
+    <text x="110" y="266" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#6E7891">FACULTY</text>
+    <!-- Checked 1 -->
+    <rect x="110" y="278" width="14" height="14" rx="3" fill="#4F75FF"/>
+    <path d="M 113.5 285 L 116 288 L 121 282" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="134" y="290" fill="#E6E8EF">Engineering (IOE)</text>
+    <text x="304" y="290" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0">412</text>
+
+    <!-- Checked 2 -->
+    <rect x="110" y="308" width="14" height="14" rx="3" fill="#4F75FF"/>
+    <path d="M 113.5 315 L 116 318 L 121 312" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="134" y="320" fill="#E6E8EF">CSIT / Computing</text>
+    <text x="304" y="320" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0">298</text>
+
+    <!-- Unchecked 3 -->
+    <rect x="110" y="338" width="14" height="14" rx="3" fill="#1D2230" stroke="#3A445E"/>
+    <text x="134" y="350" fill="#8C96AD">Management / BBA</text>
+    <text x="304" y="350" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#6E7891">364</text>
+
+    <line x1="110" y1="374" x2="304" y2="374" stroke="#2B3245" stroke-opacity="0.7"/>
+
+    <text x="110" y="400" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#6E7891">FORMAT &amp; ASSETS</text>
+    <rect x="110" y="412" width="14" height="14" rx="3" fill="#4F75FF"/>
+    <path d="M 113.5 419 L 116 422 L 121 416" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="134" y="424" fill="#E6E8EF">Print + S3 Flipbook</text>
+
+    <rect x="110" y="442" width="14" height="14" rx="3" fill="#1D2230" stroke="#3A445E"/>
+    <text x="134" y="454" fill="#8C96AD">KaTeX Math Editions</text>
+
+    <rect x="110" y="472" width="14" height="14" rx="3" fill="#1D2230" stroke="#3A445E"/>
+    <text x="134" y="484" fill="#8C96AD">Institutional Bulk</text>
+
+    <line x1="110" y1="508" x2="304" y2="508" stroke="#2B3245" stroke-opacity="0.7"/>
+
+    <text x="110" y="534" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#6E7891">DELIVERY &amp; ALERTS</text>
+    <rect x="110" y="548" width="194" height="44" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <text x="124" y="567" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#E6E8EF">AWS S3 · SPARROW SMS</text>
+    <text x="124" y="582" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" fill="#7D87A0">SIGNED URLS + ORDER SMS</text>
+  </g>
+
+  <!-- Main Book Catalog Grid (3x2) -->
+  <g>
+    <!-- Book Card 1 -->
+    <rect x="342" y="196" width="272" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="358" y="212" width="76" height="106" rx="4" fill="#1D2230" stroke="#4F75FF" stroke-opacity="0.55"/>
+    <line x1="368" y1="212" x2="368" y2="318" stroke="#4F75FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="400" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#9CB4FF">∫ dx</text>
+    <text x="448" y="232" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Eng. Mathematics I</text>
+    <text x="448" y="252" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-04</text>
+    <rect x="448" y="266" width="60" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="478" y="279" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#9CB4FF">KaTeX</text>
+    <rect x="514" y="266" width="76" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="552" y="279" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#8C96AD">FLIPBOOK</text>
+    <line x1="358" y1="336" x2="598" y2="336" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="358" y="366" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 780</text>
+    <text x="598" y="366" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+
+    <!-- Book Card 2 -->
+    <rect x="632" y="196" width="272" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="648" y="212" width="76" height="106" rx="4" fill="#1D2230" stroke="#3A445E"/>
+    <line x1="658" y1="212" x2="658" y2="318" stroke="#3A445E" stroke-width="1"/>
+    <text x="690" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#8C96AD">{DS}</text>
+    <text x="738" y="232" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Data Structures</text>
+    <text x="738" y="252" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-19</text>
+    <rect x="738" y="266" width="76" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="776" y="279" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#8C96AD">PDF VIEW</text>
+    <line x1="648" y1="336" x2="888" y2="336" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="648" y="366" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 650</text>
+    <text x="888" y="366" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+
+    <!-- Book Card 3 -->
+    <rect x="922" y="196" width="270" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="938" y="212" width="76" height="106" rx="4" fill="#1D2230" stroke="#3A445E"/>
+    <line x1="948" y1="212" x2="948" y2="318" stroke="#3A445E" stroke-width="1"/>
+    <text x="980" y="268" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#8C96AD">Σ N</text>
+    <text x="1028" y="232" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Applied Mechanics</text>
+    <text x="1028" y="252" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-42</text>
+    <rect x="1028" y="266" width="60" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="1058" y="279" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#9CB4FF">KaTeX</text>
+    <line x1="938" y1="336" x2="1176" y2="336" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="938" y="366" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 720</text>
+    <text x="1176" y="366" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+
+    <!-- Book Card 4 -->
+    <rect x="342" y="414" width="272" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="358" y="430" width="76" height="106" rx="4" fill="#1D2230" stroke="#3A445E"/>
+    <line x1="368" y1="430" x2="368" y2="536" stroke="#3A445E" stroke-width="1"/>
+    <text x="400" y="486" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#8C96AD">SQL</text>
+    <text x="448" y="450" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Database Systems</text>
+    <text x="448" y="470" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-58</text>
+    <rect x="448" y="484" width="76" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="486" y="497" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#8C96AD">FLIPBOOK</text>
+    <line x1="358" y1="554" x2="598" y2="554" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="358" y="584" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 690</text>
+    <text x="598" y="584" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+
+    <!-- Book Card 5 -->
+    <rect x="632" y="414" width="272" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="648" y="430" width="76" height="106" rx="4" fill="#1D2230" stroke="#4F75FF" stroke-opacity="0.55"/>
+    <line x1="658" y1="430" x2="658" y2="536" stroke="#4F75FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="690" y="486" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#9CB4FF">01/10</text>
+    <text x="738" y="450" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Digital Logic</text>
+    <text x="738" y="470" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-71</text>
+    <rect x="738" y="484" width="60" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="768" y="497" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#9CB4FF">KaTeX</text>
+    <line x1="648" y1="554" x2="888" y2="554" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="648" y="584" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 590</text>
+    <text x="888" y="584" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+
+    <!-- Book Card 6 -->
+    <rect x="922" y="414" width="270" height="200" rx="8" fill="#13161F" stroke="#2B3245"/>
+    <rect x="938" y="430" width="76" height="106" rx="4" fill="#1D2230" stroke="#3A445E"/>
+    <line x1="948" y1="430" x2="948" y2="536" stroke="#3A445E" stroke-width="1"/>
+    <text x="980" y="486" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#8C96AD">TCP</text>
+    <text x="1028" y="450" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">Computer Networks</text>
+    <text x="1028" y="470" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">ISBN 978-9937-85</text>
+    <rect x="1028" y="484" width="76" height="20" rx="3" fill="#1D2230" stroke="#2B3245"/>
+    <text x="1066" y="497" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" fill="#8C96AD">PDF VIEW</text>
+    <line x1="938" y1="554" x2="1176" y2="554" stroke="#2B3245" stroke-opacity="0.7"/>
+    <text x="938" y="584" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#E6E8EF">NPR 740</text>
+    <text x="1176" y="584" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">IN STOCK</text>
+  </g>
+
+  <!-- Bottom Multi-Gateway Payment Settlement Strip -->
+  <rect x="88" y="632" width="1104" height="72" rx="8" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="112" y="663" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0" letter-spacing="1">PAYMENT ORCHESTRATION</text>
+  <text x="112" y="683" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13" fill="#E6E8EF">4 Active Gateways</text>
+
+  <!-- Payment Badges -->
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5">
+    <rect x="330" y="648" width="144" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <circle cx="348" cy="668" r="3.5" fill="#22C55E"/>
+    <text x="362" y="672" fill="#E6E8EF">eSewa</text>
+
+    <rect x="488" y="648" width="144" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <circle cx="506" cy="668" r="3.5" fill="#4F75FF"/>
+    <text x="520" y="672" fill="#E6E8EF">Khalti</text>
+
+    <rect x="646" y="648" width="218" height="40" rx="6" fill="#1D2230" stroke="#4F75FF" stroke-opacity="0.65"/>
+    <circle cx="664" cy="668" r="3.5" fill="#4F75FF"/>
+    <text x="678" y="672" fill="#E6E8EF">ConnectIPS · PFX</text>
+
+    <rect x="878" y="648" width="136" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <circle cx="896" cy="668" r="3.5" fill="#6B8CFF"/>
+    <text x="910" y="672" fill="#E6E8EF">Stripe</text>
+  </g>
+
+  <text x="1170" y="664" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4ADE80">100%</text>
+  <text x="1170" y="681" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" fill="#7D87A0">SETTLEMENT</text>
+
+  <!-- Discreet Bottom-Right Technical Caption -->
+  <text x="1216" y="766" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#7D87A0" letter-spacing="1.4">SAMIKSHA · UI PREVIEW · 16:10</text>
+</svg>

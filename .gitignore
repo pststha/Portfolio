@@ -1,0 +1,14 @@
+# Zola output
+public/
+
+# Local design reference notes
+DESIGN.md
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*~
+.vscode/
+.idea/

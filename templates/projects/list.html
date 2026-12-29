@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set domain_groups = section.pages | group_by(attribute="extra.domain") %}
+
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Work</span>
+    </nav>
+    <h1 class="subpage-title">{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="subpage-lead">{{ section.description }}</p>
+    {% endif %}
+    <div class="meta-chips">
+      <span class="tag tag--subtle">{{ section.pages | length }} {% if section.pages | length == 1 %}project{% else %}projects{% endif %}</span>
+      {% if domain_groups | length > 0 %}
+        <span class="tag tag--subtle">{{ domain_groups | length }} domains</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    {% if domain_groups | length > 1 %}
+      <div class="filter-row" id="projectFilters" role="tablist" aria-label="Filter projects by domain" data-reveal>
+        <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+          All ({{ section.pages | length }})
+        </button>
+        {% for domain, domain_pages in domain_groups %}
+          <button class="filter-btn" type="button" data-filter="{{ domain }}" role="tab" aria-selected="false">
+            {{ domain }} ({{ domain_pages | length }})
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="projects-grid">
+      {% for project in section.pages %}
+        <article class="project-card" data-domain="{{ project.extra.domain | default(value='') }}" data-reveal>
+          <a href="{{ project.permalink }}" class="project-media">
+            <img
+              src="{{ get_url(path=project.extra.image | default(value='images/project-tathyanka.svg')) }}"
+              alt="{{ project.extra.image_alt | default(value=project.title) }}"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            {% if project.extra.domain is defined %}
+              <span class="project-domain-badge">{{ project.extra.domain }}</span>
+            {% endif %}
+          </a>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+              <span>{{ project.extra.category | default(value=project.extra.domain | default(value='')) }}</span>
+              {% if project.extra.period is defined %}
+                <span>{{ project.extra.period }}</span>
+              {% endif %}
+            </div>
+
+            <h2 class="project-title">
+              <a href="{{ project.permalink }}">{{ project.title }}</a>
+            </h2>
+
+            {% if project.extra.role is defined %}
+              <p class="project-role">{{ project.extra.role }}</p>
+            {% endif %}
+
+            <p class="project-desc">{{ project.description }}</p>
+
+            {% if project.extra.outcome is defined %}
+              <p class="project-outcome">{{ project.extra.outcome }}</p>
+            {% endif %}
+
+            {% if project.taxonomies.technologies is defined and project.taxonomies.technologies | length > 0 %}
+              <div class="tag-list">
+                {% for tech in project.taxonomies.technologies %}
+                  {% if loop.index <= 5 %}
+                    <span class="tag">{{ tech }}</span>
+                  {% endif %}
+                {% endfor %}
+                {% if project.taxonomies.technologies | length > 5 %}
+                  <span class="tag tag--muted">+{{ project.taxonomies.technologies | length - 5 }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <a href="{{ project.permalink }}" class="card-link">Read case study <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

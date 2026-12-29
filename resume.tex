@@ -1,0 +1,221 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Prashant Shrestha
+% Based on: Jake Gutierrez's Resume Template
+% License : MIT
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\setlength{\footskip}{5pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Prashant Shrestha} \\ \vspace{2pt}
+    \textbf{\large Full-Stack Developer $|$ Software Engineer} \\ \vspace{2pt}
+    \small Kathmandu, Nepal $|$ +977-9861432563 $|$ \href{mailto:pst.stha123456@gmail.com}{\underline{pst.stha123456@gmail.com}} $|$ 
+    \href{https://prashant-stha.com.np}{\underline{prashant-stha.com.np}} $|$
+    \href{https://github.com/pststha}{\underline{github.com/pststha}} $|$
+    \href{https://linkedin.com/in/prashant-shrestha-b9727a261}{\underline{linkedin.com/in/prashant-shrestha}}
+\end{center}
+
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+Results-driven \textbf{Full-Stack Software Engineer} with over 3 years of professional experience architecting distributed backend services, high-throughput RESTful APIs, and reactive frontend web applications. Demonstrated track record delivering scalable enterprise solutions with \textbf{TypeScript, NestJS, Node.js, Next.js (14/15), and React (18/19)} across FinTech, E-Commerce, and Educational domains. Proficient in database engineering across \textbf{PostgreSQL, MSSQL, MySQL, OpenSearch, and Redis}, Clean/Hexagonal Architecture, multi-gateway payment processing (Razorpay, eSewa, Khalti, ConnectIPS), logistics APIs, and containerized deployments (Docker, AWS).
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3/SCSS} \\
+     \textbf{Frontend Development}{: React.js (18/19), Next.js (SSR / SSG / App Router), TanStack React Query, Redux Toolkit, Redux-Saga, SWR, Tailwind CSS, Ant Design} \\
+     \textbf{Data Visualization \& Media}{: Highcharts, ApexCharts, Chart.js, D3.js, Plotly.js, KaTeX, React-PDF} \\
+     \textbf{Backend \& APIs}{: Node.js, NestJS, Express.js, RESTful APIs, WebSockets, Swagger (OpenAPI), Clean / Hexagonal Architecture} \\
+     \textbf{Databases \& Search}{: PostgreSQL, MSSQL (SQL Server), MySQL, MongoDB, OpenSearch, Redis (Caching/Queues), TypeORM, Prisma, Sequelize} \\
+     \textbf{DevOps \& Cloud}{: Docker, Docker Compose, AWS (S3, SES, ECR), CI/CD (GitHub Actions, GitLab CI), Linux, Git/GitHub} \\
+     \textbf{Integrations \& Security}{: Payment Gateways (Razorpay, eSewa, Khalti, ConnectIPS, Stripe), Shiprocket Logistics, LDAP / Active Directory, JWT, RBAC, Sparrow SMS}
+    }}
+ \end{itemize}
+
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Full-Stack Developer}{Oct 2023 -- Present}
+      {Dallotech Pvt. Ltd.}{Kathmandu, Nepal}
+      \resumeItemListStart
+        \resumeItem{Architect and deploy high-throughput full-stack web applications and microservices using \textbf{NestJS, Node.js, TypeScript, Next.js, and React}.}
+        \resumeItem{Implemented \textbf{Hexagonal / Clean Architecture} in enterprise backend services, isolating business domain logic and decreasing system coupling by \textbf{35\%}.}
+        \resumeItem{Engineered relational data models and managed automated migrations using \textbf{TypeORM, Sequelize, and Prisma} across \textbf{PostgreSQL, MSSQL, and MySQL}.}
+        \resumeItem{Boosted API performance and reduced endpoint latency by \textbf{45\%} by introducing multi-tier \textbf{Redis caching} and optimizing multi-join SQL queries.}
+        \resumeItem{Developed robust identity systems incorporating \textbf{JWT, refresh tokens, role-based access control (RBAC)}, and enterprise \textbf{LDAP/Active Directory}.}
+        \resumeItem{Constructed responsive web interfaces in \textbf{Next.js / React} with \textbf{Redux Toolkit}, TanStack Query, Tailwind CSS, and interactive financial charts via \textbf{Highcharts and D3.js}.}
+        \resumeItem{Integrated third-party APIs including payment gateways (\textbf{Razorpay, eSewa, Khalti, ConnectIPS}), \textbf{Shiprocket} automated logistics, and \textbf{AWS (S3, SES)}.}
+        \resumeItem{Containerized multi-service applications using \textbf{Docker \& Docker Compose} and managed automated \textbf{GitLab CI/CD} deployment pipelines.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Front-End Intern}{Jun 2023 -- Sep 2023}
+      {Dallotech Pvt. Ltd.}{Kathmandu, Nepal}
+      \resumeItemListStart
+        \resumeItem{Developed responsive user interfaces using \textbf{React.js, Next.js, HTML5, CSS3, and Tailwind CSS} based on Figma mockups.}
+        \resumeItem{Integrated dynamic UI components with backend RESTful APIs, managing asynchronous state, client-side validation, and error states.}
+        \resumeItem{Collaborated in an Agile development environment with daily standups, code reviews, and Git version control workflows.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Featured Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Tathyanka — Financial \& Stock Analytics Platform} $|$ \emph{Full-Stack Developer}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{Tech Stack:} Next.js, React, Node.js, Express, Sequelize, MySQL, Redux Toolkit, Highcharts, D3.js, Plotly, Tailwind CSS}
+            \resumeItem{Architected an end-to-end capital market analytics platform providing real-time stock analysis, ticker metrics, and mutual fund NAV tracking for Nepal.}
+            \resumeItem{Built interactive financial data visualizations using \textbf{Highcharts, ApexCharts, Plotly, and D3.js} for dynamic market trend analysis.}
+            \resumeItem{Engineered automated cron ingestion pipelines with \textbf{Node-Schedule} and Excel/CSV parsers, computing complex financial ratios (IRR, PE ratios).}
+            \resumeItem{Integrated dual-calendar systems (Gregorian \& Bikram Sambat) and utilized \textbf{SWR} caching to significantly reduce API calls and render times.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Dexe E-Commerce Enterprise Platform (Dexe India)} $|$ \emph{Backend Developer}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{Tech Stack:} NestJS 11, TypeScript, TypeORM, PostgreSQL/MySQL, Redis, AWS (S3, SES), Razorpay, Shiprocket, Sentry, Docker}
+            \resumeItem{Engineered a scalable multi-tenant e-commerce backend powering product catalogs, dynamic pricing, cart workflows, multi-warehouse routing, and tiered reward points.}
+            \resumeItem{Integrated \textbf{Razorpay} payment gateway with transactional integrity (\texttt{typeorm-transactional}), signature verification, and webhook handlers.}
+            \resumeItem{Integrated \textbf{Shiprocket} logistics API for automated order dispatching, dynamic shipping rate calculation, tracking, and automated AWB generation.}
+            \resumeItem{Configured \textbf{Redis caching (ioredis/Keyv)} for high-frequency catalog searches, reducing database queries by \textbf{40\%}.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Vault \& Core Banking Management System (CBS)} $|$ \emph{Backend Developer}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{Tech Stack:} NestJS, TypeScript, TypeORM, MSSQL, MySQL, LDAP/Active Directory, Event-Emitter, Docker, Excel/Cron}
+            \resumeItem{Developed an enterprise banking cash management backend tracking multi-branch cash vaults, inter-branch currency transfers, and denomination records.}
+            \resumeItem{Integrated \textbf{LDAP / Active Directory (\texttt{ldapjs})} protocol to enforce strict internal domain-level access control and employee auditability.}
+            \resumeItem{Built automated CBS transaction chain parsers and currency exchange rate reconciliation routines, ensuring zero-discrepancy daily closing.}
+            \resumeItem{Implemented event-driven audit logging with \textbf{\texttt{@nestjs/event-emitter}}, ensuring complete tamper-proof transaction histories.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{IOE Examination Package Management System (EPMS)} $|$ \emph{Full-Stack Developer}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{Tech Stack:} React 18, Vite, NestJS 10, TypeScript, MySQL, TypeORM, Ant Design, TanStack React Query, Clean Architecture}
+            \resumeItem{Architected and ported the end-to-end Examination Package Management System for the \textbf{Institute of Engineering (IOE), Tribhuvan University}, digitizing the exam paper package lifecycle across engineering campuses.}
+            \resumeItem{Engineered backend services with \textbf{Hexagonal / Clean Architecture} in NestJS, separating domain logic, application use cases, and TypeORM persistence with global JWT role/privilege guards.}
+            \resumeItem{Implemented complex package state machines tracking examination packages through distinct statuses with automated deadline enforcement.}
+            \resumeItem{Engineered the remuneration calculation engine calculating examiner payouts based on copy counts and submission timeliness (early/late tier rates), with automated voucher PDF generation via \texttt{@react-pdf/renderer}.}
+            \resumeItem{Built the reactive frontend with \textbf{React 18, Vite, Ant Design, and TanStack React Query} for performant server-state management, bulk package assignments, and administrative dashboards.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Samiksha Publication E-Commerce Platform} $|$ \emph{Full-Stack Developer}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{Tech Stack:} Next.js 15, React 19, NestJS, TypeScript, MySQL, TypeORM, OpenSearch, eSewa, Khalti, ConnectIPS, Stripe, AWS}
+            \resumeItem{Developed an enterprise full-stack publication and book distribution platform using \textbf{Next.js 15 (App Router, React 19)} and \textbf{NestJS}, serving thousands of students and academic institutions.}
+            \resumeItem{Architected a multi-gateway payment infrastructure supporting \textbf{eSewa, Khalti, Stripe}, and \textbf{ConnectIPS} (implementing cryptographic \texttt{.pfx} digital certificates via \texttt{node-forge}) ensuring 100\% transaction settlement reliability.}
+            \resumeItem{Integrated \textbf{OpenSearch} cluster for high-performance full-text search, fuzzy matching, and filtering across large catalogs of books, authors, ISBNs, and categories.}
+            \resumeItem{Built interactive frontend experiences in Next.js 15 with \textbf{TanStack React Query v5}, Ant Design 5, interactive PDF flipbook viewers, and KaTeX mathematical typesetting.}
+            \resumeItem{Configured \textbf{AWS S3} for secure digital book asset distribution and \textbf{Sparrow SMS API} for automated SMS order status tracking.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bachelor of Engineering in Computer Engineering}{2018 -- 2023}
+      {National College of Engineering, Tribhuvan University}{Kathmandu, Nepal}
+    \resumeSubheading
+      {+2 Science}{2015 -- 2017}
+      {Capitol Hill Academy, National Education Board}{Kathmandu, Nepal}
+  \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}

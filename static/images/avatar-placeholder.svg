@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Prashant Shrestha — Portrait Placeholder</title>
+  <desc id="desc">Architectural studio portrait placeholder with geometric silhouette, coordinate grid, and PS monogram.</desc>
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#1F2536"/>
+      <stop offset="65%" stop-color="#151924"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <linearGradient id="silhouetteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#272F43"/>
+      <stop offset="100%" stop-color="#191E2B"/>
+    </linearGradient>
+    <pattern id="grid40" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2B3245" stroke-width="0.75" stroke-opacity="0.45"/>
+    </pattern>
+    <clipPath id="frameClip">
+      <rect x="44" y="44" width="512" height="632" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="600" height="720" fill="url(#studioGlow)"/>
+  <rect width="600" height="720" fill="url(#grid40)"/>
+
+  <!-- Subtle Structural Guides -->
+  <line x1="300" y1="44" x2="300" y2="676" stroke="#2B3245" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.8"/>
+  <line x1="44" y1="264" x2="556" y2="264" stroke="#2B3245" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.7"/>
+  <line x1="44" y1="536" x2="556" y2="536" stroke="#2B3245" stroke-width="1" stroke-opacity="0.65"/>
+
+  <!-- Concentric Framing Reticle -->
+  <circle cx="300" cy="264" r="144" fill="none" stroke="#2B3245" stroke-width="1" stroke-opacity="0.8"/>
+  <circle cx="300" cy="264" r="108" fill="none" stroke="#4F75FF" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="3 5"/>
+
+  <!-- Minimalist Studio Silhouette -->
+  <g clip-path="url(#frameClip)">
+    <!-- Shoulders -->
+    <path d="M 116 616 C 128 472 202 414 300 414 C 398 414 472 472 484 616 Z" fill="url(#silhouetteGrad)" stroke="#323B52" stroke-width="1.25"/>
+    <!-- Subtle Shoulder Wireframe Accent -->
+    <path d="M 156 616 C 166 498 224 446 300 446 C 376 446 434 498 444 616" fill="none" stroke="#4F75FF" stroke-width="1" stroke-opacity="0.3"/>
+    <!-- Neck & Collar -->
+    <path d="M 264 366 L 264 422 C 282 434 318 434 336 422 L 336 366 Z" fill="#1D2230" stroke="#323B52" stroke-width="1.1"/>
+    <!-- Head -->
+    <rect x="226" y="182" width="148" height="196" rx="74" fill="url(#silhouetteGrad)" stroke="#3A445E" stroke-width="1.25"/>
+    <!-- Inner Geometric Monogram Badge -->
+    <circle cx="300" cy="278" r="46" fill="#13161F" stroke="#4F75FF" stroke-opacity="0.55" stroke-width="1.25"/>
+    <text x="296" y="290" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="32" fill="#E6E8EF" letter-spacing="-1.2">PS</text>
+    <circle cx="327" cy="287" r="3.5" fill="#4F75FF"/>
+  </g>
+
+  <!-- Inner Frame Border -->
+  <rect x="44" y="44" width="512" height="632" rx="8" fill="none" stroke="#2B3245" stroke-width="1"/>
+
+  <!-- Corner Crop Marks -->
+  <g stroke-width="1.5" fill="none">
+    <!-- Top-Left (Cobalt Accent) -->
+    <path d="M 28 60 L 28 28 L 60 28" stroke="#4F75FF"/>
+    <!-- Top-Right -->
+    <path d="M 540 28 L 572 28 L 572 60" stroke="#E6E8EF" stroke-opacity="0.38"/>
+    <!-- Bottom-Left -->
+    <path d="M 28 660 L 28 692 L 60 692" stroke="#E6E8EF" stroke-opacity="0.38"/>
+    <!-- Bottom-Right -->
+    <path d="M 540 692 L 572 692 L 572 660" stroke="#E6E8EF" stroke-opacity="0.38"/>
+  </g>
+
+  <!-- Top Metadata Bar -->
+  <circle cx="70" cy="74" r="3.5" fill="#4F75FF"/>
+  <text x="84" y="78" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#9BA4BA" letter-spacing="1.4">FIG. 00 / STUDIO PORTRAIT</text>
+  <text x="530" y="78" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#6E7891" letter-spacing="0.8">600 × 720</text>
+
+  <!-- Bottom Identity Plate -->
+  <rect x="64" y="556" width="472" height="96" rx="6" fill="#13161F" fill-opacity="0.92" stroke="#2B3245" stroke-width="1"/>
+  <text x="86" y="592" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="18" fill="#E6E8EF" letter-spacing="-0.2">Prashant Shrestha</text>
+  <text x="86" y="616" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" fill="#8C96AD" letter-spacing="0.6">FULL-STACK SOFTWARE ENGINEER · KTM</text>
+  <line x1="86" y1="632" x2="180" y2="632" stroke="#4F75FF" stroke-width="2"/>
+
+  <!-- Scale Ticks Bottom-Left -->
+  <g stroke="#6E7891" stroke-opacity="0.5" stroke-width="1">
+    <line x1="44" y1="700" x2="44" y2="706"/>
+    <line x1="56" y1="702" x2="56" y2="706"/>
+    <line x1="68" y1="702" x2="68" y2="706"/>
+    <line x1="80" y1="700" x2="80" y2="706"/>
+    <line x1="92" y1="702" x2="92" y2="706"/>
+    <line x1="104" y1="700" x2="104" y2="706"/>
+  </g>
+
+  <!-- Discreet Technical Caption -->
+  <text x="556" y="704" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0" letter-spacing="1.2">PORTRAIT · 5:6 · PLACEHOLDER</text>
+</svg>

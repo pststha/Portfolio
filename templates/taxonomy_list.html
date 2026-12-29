@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ taxonomy.name | capitalize }}</span>
+    </nav>
+    <h1 class="subpage-title">{{ taxonomy.name | capitalize }}</h1>
+    <p class="subpage-lead">Index of all {{ taxonomy.name }} across projects, experience, and writing.</p>
+    <div class="meta-chips">
+      <span class="tag tag--subtle">{{ terms | length }} {{ taxonomy.name }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="taxonomy-grid" data-reveal>
+      {% for term in terms %}
+        <a href="{{ term.permalink }}" class="taxonomy-chip">
+          <span>{{ term.name }}</span>
+          <span class="taxonomy-count">{{ term.pages | length }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

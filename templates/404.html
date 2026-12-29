@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}404 — {{ config.extra.author }}{% endblock title %}
+
+{% block content %}
+<section class="subpage-hero not-found-hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Error 404</span>
+    <h1 class="subpage-title">Page not found.</h1>
+    <p class="subpage-lead">The page you requested does not exist or has moved.</p>
+    <div class="hero-actions">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}" class="btn btn--primary">Return home</a>
+      <a href="{{ get_url(path='projects') }}" class="btn btn--secondary">View projects</a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

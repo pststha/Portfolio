@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ get_url(path=taxonomy.name) }}">{{ taxonomy.name | capitalize }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ term.name }}</span>
+    </nav>
+    <h1 class="subpage-title">{{ term.name }}</h1>
+    <p class="subpage-lead">{{ term.pages | length }} {% if term.pages | length == 1 %}entry{% else %}entries{% endif %} tagged with {{ term.name }}.</p>
+    <div class="meta-chips">
+      <a href="{{ get_url(path=taxonomy.name) }}" class="text-link"><span aria-hidden="true">←</span> All {{ taxonomy.name }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="edu-list">
+      {% for page in term.pages %}
+        <article class="edu-row" data-reveal>
+          <div class="edu-period">
+            {% if page.extra.period is defined %}
+              {{ page.extra.period }}
+            {% elif page.date %}
+              {{ page.date | date(format="%Y-%m-%d") }}
+            {% endif %}
+          </div>
+          <div class="edu-main">
+            <h2 class="edu-title">
+              <a href="{{ page.permalink }}">{{ page.title }}</a>
+            </h2>
+            {% if page.description %}
+              <p class="edu-institution">{{ page.description }}</p>
+            {% endif %}
+          </div>
+          <div class="edu-location">
+            <a href="{{ page.permalink }}" class="card-link">View <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

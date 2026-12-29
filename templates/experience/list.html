@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Experience</span>
+    </nav>
+    <h1 class="subpage-title">{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="subpage-lead">{{ section.description }}</p>
+    {% endif %}
+    <div class="meta-chips">
+      <span class="tag tag--subtle">{{ section.pages | length }} {% if section.pages | length == 1 %}role{% else %}roles{% endif %}</span>
+      <a href="{{ get_url(path='resume.pdf') }}" class="text-link" target="_blank" rel="noopener">Download resume PDF <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="timeline">
+      {% for job in section.pages %}
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-meta">
+            <div class="timeline-period">{{ job.extra.period }}</div>
+            <div class="timeline-company">{{ job.extra.company }}</div>
+            <div class="timeline-location">{{ job.extra.location }} · {{ job.extra.employment_type }}</div>
+          </div>
+
+          <div class="timeline-body">
+            <h2 class="timeline-role">{{ job.title }}</h2>
+            {% if job.extra.highlights is defined %}
+              <ul class="bullet-list">
+                {% for highlight in job.extra.highlights %}
+                  <li>{{ highlight }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if job.taxonomies.technologies is defined and job.taxonomies.technologies | length > 0 %}
+              <div class="tag-list">
+                {% for tech in job.taxonomies.technologies %}
+                  <a href="{{ get_taxonomy_url(kind='technologies', name=tech) }}" class="tag tag--subtle">{{ tech }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

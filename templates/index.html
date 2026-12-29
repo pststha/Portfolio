@@ -1,0 +1,451 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-ambient" aria-hidden="true">
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-spotlight" id="heroSpotlight"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      {% if config.extra.status_active %}
+        <div class="status-pill" data-reveal>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ config.extra.status_text }}</span>
+        </div>
+      {% endif %}
+
+      <h1 class="hero-title" data-reveal>{{ config.extra.author }}</h1>
+      <p class="hero-subtitle" data-reveal>{{ config.extra.role }}</p>
+      <p class="hero-summary" data-reveal>{{ config.extra.summary }}</p>
+
+      <div class="hero-actions" data-reveal>
+        <a href="#work" class="btn btn--primary">View selected work</a>
+        <a href="{{ get_url(path='resume.pdf') }}" class="btn btn--secondary" target="_blank" rel="noopener">Download resume</a>
+        <a href="#contact" class="text-link">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <dl class="hero-facts" data-reveal>
+        {% for fact in config.extra.hero_facts %}
+          <div class="hero-fact-row">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+
+    <figure class="hero-media" data-reveal>
+      <div class="portrait-stage">
+        <div class="portrait-backdrop" aria-hidden="true"></div>
+        <div class="portrait-frame">
+          <img
+            src="{{ get_url(path=config.extra.avatar | default(value='images/avatar-placeholder.svg')) }}"
+            alt="{{ config.extra.avatar_alt | default(value=config.extra.author) }}"
+            width="600"
+            height="720"
+            loading="eager"
+          >
+        </div>
+
+        <div class="hero-float-chip" aria-hidden="true">
+          <div class="float-chip-logos">
+            <img src="{{ get_url(path='images/logos/typescript.svg') }}" alt="" width="18" height="18">
+            <img src="{{ get_url(path='images/logos/nestjs.svg') }}" alt="" width="18" height="18">
+            <img src="{{ get_url(path='images/logos/react.svg') }}" alt="" width="18" height="18">
+            <img src="{{ get_url(path='images/logos/postgresql.svg') }}" alt="" width="18" height="18">
+          </div>
+          <span>Production Systems</span>
+        </div>
+      </div>
+      <figcaption class="media-caption">{{ config.extra.location }} · {{ config.extra.timezone }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+{% set projects_section = get_section(path="projects/_index.md") %}
+{% set domain_groups = projects_section.pages | group_by(attribute="extra.domain") %}
+
+<section class="section section--alt" id="work">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <span class="eyebrow">01 · Selected Work</span>
+        <h2 class="section-title">Production systems &amp; platforms</h2>
+      </div>
+      <a href="{{ get_url(path='projects') }}" class="text-link">All projects ({{ projects_section.pages | length }}) <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    {% if domain_groups | length > 1 %}
+      <div class="filter-row" id="projectFilters" role="tablist" aria-label="Filter projects by domain" data-reveal>
+        <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+          All ({{ projects_section.pages | length }})
+        </button>
+        {% for domain, domain_pages in domain_groups %}
+          <button class="filter-btn" type="button" data-filter="{{ domain }}" role="tab" aria-selected="false">
+            {{ domain }} ({{ domain_pages | length }})
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="projects-grid">
+      {% for project in projects_section.pages %}
+        <article class="project-card spotlight-card" data-domain="{{ project.extra.domain | default(value='') }}" data-reveal>
+          <a href="{{ project.permalink }}" class="project-media">
+            <img
+              src="{{ get_url(path=project.extra.image | default(value='images/project-tathyanka.svg')) }}"
+              alt="{{ project.extra.image_alt | default(value=project.title) }}"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            {% if project.extra.domain is defined %}
+              <span class="project-domain-badge">{{ project.extra.domain }}</span>
+            {% endif %}
+          </a>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+              <span>{{ project.extra.category | default(value=project.extra.domain | default(value='')) }}</span>
+              {% if project.extra.period is defined %}
+                <span>{{ project.extra.period }}</span>
+              {% endif %}
+            </div>
+
+            <h3 class="project-title">
+              <a href="{{ project.permalink }}">{{ project.title }}</a>
+            </h3>
+
+            {% if project.extra.role is defined %}
+              <p class="project-role">{{ project.extra.role }}</p>
+            {% endif %}
+
+            <p class="project-desc">{{ project.description }}</p>
+
+            {% if project.extra.outcome is defined %}
+              <p class="project-outcome">{{ project.extra.outcome }}</p>
+            {% endif %}
+
+            {% if project.taxonomies.technologies is defined and project.taxonomies.technologies | length > 0 %}
+              <div class="tag-list">
+                {% for tech in project.taxonomies.technologies %}
+                  {% if loop.index <= 5 %}
+                    <span class="tag">{{ tech }}</span>
+                  {% endif %}
+                {% endfor %}
+                {% if project.taxonomies.technologies | length > 5 %}
+                  <span class="tag tag--muted">+{{ project.taxonomies.technologies | length - 5 }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <a href="{{ project.permalink }}" class="card-link">Read case study <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+{% set exp_section = get_section(path="experience/_index.md") %}
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <span class="eyebrow">02 · Experience</span>
+        <h2 class="section-title">Career history</h2>
+      </div>
+      <a href="{{ get_url(path='resume.pdf') }}" class="text-link" target="_blank" rel="noopener">Full resume PDF <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="timeline">
+      {% for job in exp_section.pages %}
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-meta">
+            <div class="timeline-period">{{ job.extra.period }}</div>
+            <div class="timeline-company">{{ job.extra.company }}</div>
+            <div class="timeline-location">{{ job.extra.location }} · {{ job.extra.employment_type }}</div>
+          </div>
+
+          <div class="timeline-body">
+            <h3 class="timeline-role">{{ job.title }}</h3>
+            {% if job.extra.highlights is defined %}
+              <ul class="bullet-list">
+                {% for highlight in job.extra.highlights %}
+                  <li>{{ highlight }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if job.taxonomies.technologies is defined and job.taxonomies.technologies | length > 0 %}
+              <div class="tag-list">
+                {% for tech in job.taxonomies.technologies %}
+                  <span class="tag tag--subtle">{{ tech }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL STACK (ANIMATED OFFICIAL LOGOS & INTERACTIVE EXPLORER) -->
+{% set stack_groups = config.extra.tech_stack | group_by(attribute="category") %}
+<section class="section section--alt stack-section" id="skills">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <span class="eyebrow">03 · Technical Stack</span>
+        <h2 class="section-title">Tools &amp; technologies in production</h2>
+      </div>
+      <a href="{{ get_url(path='technologies') }}" class="text-link">Browse all technologies <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <!-- Dual-Row Sleek Official Logo Marquee -->
+  <div class="logo-marquee-wrap" data-reveal aria-label="Technology logos marquee">
+    <div class="logo-marquee-track logo-marquee-track--left">
+      <div class="logo-marquee-group">
+        {% for item in config.extra.tech_stack %}
+          {% if item.row == 1 %}
+            <div class="marquee-pill">
+              <img
+                src="{{ get_url(path=item.logo) }}"
+                alt="{{ item.name }}"
+                width="24"
+                height="24"
+                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+              >
+              <span>{{ item.name }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="logo-marquee-group" aria-hidden="true">
+        {% for item in config.extra.tech_stack %}
+          {% if item.row == 1 %}
+            <div class="marquee-pill">
+              <img
+                src="{{ get_url(path=item.logo) }}"
+                alt=""
+                width="24"
+                height="24"
+                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+              >
+              <span>{{ item.name }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="logo-marquee-track logo-marquee-track--right">
+      <div class="logo-marquee-group">
+        {% for item in config.extra.tech_stack %}
+          {% if item.row == 2 %}
+            <div class="marquee-pill">
+              <img
+                src="{{ get_url(path=item.logo) }}"
+                alt="{{ item.name }}"
+                width="24"
+                height="24"
+                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+              >
+              <span>{{ item.name }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="logo-marquee-group" aria-hidden="true">
+        {% for item in config.extra.tech_stack %}
+          {% if item.row == 2 %}
+            <div class="marquee-pill">
+              <img
+                src="{{ get_url(path=item.logo) }}"
+                alt=""
+                width="24"
+                height="24"
+                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+              >
+              <span>{{ item.name }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Filterable Logo Explorer -->
+  <div class="container">
+    <div class="stack-controls" data-reveal>
+      <div class="filter-row" id="stackFilters" role="tablist" aria-label="Filter technologies by category">
+        <button class="filter-btn is-active" type="button" data-stack-filter="all" role="tab" aria-selected="true">
+          All ({{ config.extra.tech_stack | length }})
+        </button>
+        {% for cat, cat_items in stack_groups %}
+          <button class="filter-btn" type="button" data-stack-filter="{{ cat }}" role="tab" aria-selected="false">
+            {{ cat }} ({{ cat_items | length }})
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="stack-inspector" id="stackInspector" aria-live="polite">
+        <span class="inspector-dot" aria-hidden="true"></span>
+        <span class="inspector-text" id="stackInspectorText">Select or hover a technology to inspect production usage</span>
+      </div>
+    </div>
+
+    <div class="stack-grid" id="stackGrid">
+      {% for item in config.extra.tech_stack %}
+        <button
+          type="button"
+          class="stack-card spotlight-card"
+          data-category="{{ item.category }}"
+          data-name="{{ item.name }}"
+          data-note="{{ item.note }}"
+          data-reveal
+        >
+          <span class="stack-icon-well">
+            <img
+              src="{{ get_url(path=item.logo) }}"
+              alt="{{ item.name }} logo"
+              width="32"
+              height="32"
+              class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+            >
+          </span>
+          <span class="stack-card-info">
+            <span class="stack-card-name">{{ item.name }}</span>
+            <span class="stack-card-note">{{ item.note }}</span>
+          </span>
+          <span class="stack-card-cat">{{ item.category }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    {% if config.extra.additional_capabilities is defined and config.extra.additional_capabilities | length > 0 %}
+      <div class="capabilities-strip" data-reveal>
+        <span class="eyebrow">Architecture &amp; Regional Integrations</span>
+        <div class="tag-list">
+          {% for cap in config.extra.additional_capabilities %}
+            <span class="tag tag--subtle">{{ cap }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- WRITING -->
+{% set writing_section = get_section(path="writing/_index.md") %}
+{% if writing_section.pages | length > 0 %}
+<section class="section" id="writing">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <span class="eyebrow">04 · Writing</span>
+        <h2 class="section-title">Engineering notes</h2>
+      </div>
+      <a href="{{ get_url(path='writing') }}" class="text-link">All articles <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="writing-list">
+      {% for post in writing_section.pages %}
+        <article class="writing-card spotlight-card" data-reveal>
+          <a href="{{ post.permalink }}" class="writing-thumb">
+            <img
+              src="{{ get_url(path=post.extra.image | default(value='images/writing-hexagonal.svg')) }}"
+              alt="{{ post.extra.image_alt | default(value=post.title) }}"
+              width="1280"
+              height="720"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="writing-body">
+            <div class="writing-meta">
+              {% if post.date %}
+                <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format="%B %d, %Y") }}</time>
+              {% endif %}
+              <span class="tag tag--subtle">{{ post.extra.category | default(value="Note") }}</span>
+              {% if post.extra.read_time is defined %}
+                <span>{{ post.extra.read_time }}</span>
+              {% endif %}
+            </div>
+
+            <h3 class="writing-title">
+              <a href="{{ post.permalink }}">{{ post.title }}</a>
+            </h3>
+
+            <p class="writing-desc">{{ post.description }}</p>
+
+            <a href="{{ post.permalink }}" class="card-link">Read article <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- CONTACT -->
+<section class="section section--alt contact-section" id="contact">
+  <div class="container">
+    <div class="contact-panel spotlight-card" data-reveal>
+      {% if config.extra.status_active %}
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ config.extra.status_text }}</span>
+        </div>
+      {% endif %}
+
+      <h2 class="contact-title">Let’s build something reliable.</h2>
+      <p class="contact-lead">{{ config.extra.availability_note }}</p>
+
+      <div class="contact-cta-row">
+        <a href="mailto:{{ config.extra.email }}" class="contact-email">{{ config.extra.email }}</a>
+        <div class="contact-cta-actions">
+          <button type="button" class="btn btn--secondary" id="copyEmailBtn" data-email="{{ config.extra.email }}">
+            <span id="copyEmailText">Copy email</span>
+          </button>
+          <a href="{{ get_url(path='resume.pdf') }}" class="btn btn--primary" target="_blank" rel="noopener">
+            Download Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-columns">
+        <div class="contact-col">
+          <span class="eyebrow">Direct</span>
+          <ul class="contact-list">
+            <li><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+            <li><a href="tel:{{ config.extra.phone }}">{{ config.extra.phone }}</a></li>
+          </ul>
+        </div>
+
+        <div class="contact-col">
+          <span class="eyebrow">Online</span>
+          <ul class="contact-list">
+            <li><a href="{{ config.extra.github }}" target="_blank" rel="noopener">{{ config.extra.github_handle }}</a></li>
+            <li><a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener">{{ config.extra.linkedin_handle }}</a></li>
+            <li><a href="{{ config.extra.website }}" target="_blank" rel="noopener">prashant-stha.com.np</a></li>
+          </ul>
+        </div>
+
+        <div class="contact-col">
+          <span class="eyebrow">Location</span>
+          <p class="contact-note">{{ config.extra.location }}</p>
+          <p class="contact-note-muted">Nepal Time ({{ config.extra.timezone }})</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

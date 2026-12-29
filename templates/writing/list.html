@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Writing</span>
+    </nav>
+    <h1 class="subpage-title">{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="subpage-lead">{{ section.description }}</p>
+    {% endif %}
+    <div class="meta-chips">
+      <span class="tag tag--subtle">{{ section.pages | length }} {% if section.pages | length == 1 %}article{% else %}articles{% endif %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="writing-list">
+      {% for post in section.pages %}
+        <article class="writing-card" data-reveal>
+          <a href="{{ post.permalink }}" class="writing-thumb">
+            <img
+              src="{{ get_url(path=post.extra.image | default(value='images/writing-hexagonal.svg')) }}"
+              alt="{{ post.extra.image_alt | default(value=post.title) }}"
+              width="1280"
+              height="720"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="writing-body">
+            <div class="writing-meta">
+              {% if post.date %}
+                <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format="%B %d, %Y") }}</time>
+              {% endif %}
+              <span class="tag tag--subtle">{{ post.extra.category | default(value="Note") }}</span>
+              {% if post.extra.read_time is defined %}
+                <span>{{ post.extra.read_time }}</span>
+              {% endif %}
+            </div>
+
+            <h2 class="writing-title">
+              <a href="{{ post.permalink }}">{{ post.title }}</a>
+            </h2>
+
+            {% if post.description %}
+              <p class="writing-desc">{{ post.description }}</p>
+            {% endif %}
+
+            <a href="{{ post.permalink }}" class="card-link">Read article <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

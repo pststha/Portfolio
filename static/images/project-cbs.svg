@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Vault &amp; Core Banking Management System (CBS) Preview</title>
+  <desc id="desc">Architectural schematic displaying a multi-branch vault topology diagram, structured banking cash ledger table, and denomination audit reconciliation.</desc>
+  <defs>
+    <pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2B3245" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="800" fill="#13161F"/>
+  <rect width="1280" height="800" fill="url(#bgGrid)"/>
+
+  <!-- Main Window Frame -->
+  <rect x="64" y="52" width="1152" height="676" rx="12" fill="#171B26" stroke="#2B3245" stroke-width="1.25"/>
+
+  <!-- Top Header Bar -->
+  <path d="M 64 64 Q 64 52 76 52 L 1204 52 Q 1216 52 1216 64 L 1216 104 L 64 104 Z" fill="#1D2230"/>
+  <line x1="64" y1="104" x2="1216" y2="104" stroke="#2B3245" stroke-width="1"/>
+  <circle cx="92" cy="78" r="4.5" fill="#2B3245"/>
+  <circle cx="108" cy="78" r="4.5" fill="#2B3245"/>
+  <circle cx="124" cy="78" r="4.5" fill="#2B3245"/>
+  <text x="150" y="82" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#E6E8EF" letter-spacing="1.2">CBS VAULT</text>
+  <text x="234" y="82" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#6E7891">/ CORE BANKING CASH MANAGEMENT</text>
+
+  <!-- Header Compliance Badges -->
+  <rect x="822" y="65" width="166" height="26" rx="5" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="905" y="82" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#9CB4FF">LDAP / AD VERIFIED</text>
+  <rect x="1000" y="65" width="192" height="26" rx="5" fill="#13161F" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="1016" cy="78" r="3.5" fill="#22C55E"/>
+  <text x="1028" y="82" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#4ADE80">VARIANCE: 0.00 NPR</text>
+
+  <!-- Upper Panel: Vault & Branch Node Topology -->
+  <rect x="88" y="124" width="1104" height="234" rx="8" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="112" y="152" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13.5" fill="#E6E8EF">Multi-Branch Vault Topology &amp; CBS Reconciliation</text>
+  <text x="1168" y="152" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0">MSSQL · MYSQL · TYPEORM</text>
+
+  <!-- Orthogonal Topology Routing Lines -->
+  <g fill="none" stroke="#4F75FF" stroke-opacity="0.55" stroke-width="1.5">
+    <path d="M 326 248 L 418 248"/>
+    <path d="M 622 248 L 692 248"/>
+    <path d="M 692 248 L 692 204 L 748 204"/>
+    <path d="M 692 248 L 748 248"/>
+    <path d="M 692 248 L 692 294 L 748 294"/>
+    <path d="M 946 204 L 986 204 L 986 248 L 1018 248"/>
+    <path d="M 946 248 L 1018 248"/>
+    <path d="M 946 294 L 986 294 L 986 248"/>
+  </g>
+  <!-- Junction Dots -->
+  <circle cx="692" cy="248" r="3.5" fill="#4F75FF"/>
+  <circle cx="986" cy="248" r="3.5" fill="#4F75FF"/>
+
+  <!-- Node: LDAP Directory -->
+  <rect x="116" y="206" width="210" height="84" rx="8" fill="#1D2230" stroke="#2B3245" stroke-width="1"/>
+  <text x="136" y="232" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#7D87A0">AUTH BOUNDARY</text>
+  <text x="136" y="254" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="14" fill="#E6E8EF">Active Directory</text>
+  <text x="136" y="274" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#9CB4FF">ldapjs · Domain RBAC</text>
+
+  <!-- Node: Central Treasury Vault -->
+  <rect x="418" y="198" width="204" height="100" rx="8" fill="#1D2230" stroke="#4F75FF" stroke-width="1.5"/>
+  <text x="438" y="224" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#9CB4FF" letter-spacing="0.8">CENTRAL VAULT</text>
+  <text x="438" y="248" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="15" fill="#E6E8EF">Head Office</text>
+  <text x="438" y="268" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#E6E8EF">NPR 428.50M</text>
+  <text x="438" y="284" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" fill="#4ADE80">CUSTODY LOCKED</text>
+
+  <!-- Branch Vault Nodes -->
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">
+    <rect x="748" y="182" width="198" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <text x="764" y="206" font-size="11" fill="#E6E8EF">BR-01 · KTM MAIN</text>
+    <circle cx="930" cy="202" r="3" fill="#22C55E"/>
+
+    <rect x="748" y="228" width="198" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <text x="764" y="252" font-size="11" fill="#E6E8EF">BR-02 · LALITPUR</text>
+    <circle cx="930" cy="248" r="3" fill="#22C55E"/>
+
+    <rect x="748" y="274" width="198" height="40" rx="6" fill="#1D2230" stroke="#2B3245"/>
+    <text x="764" y="298" font-size="11" fill="#E6E8EF">BR-03 · POKHARA</text>
+    <circle cx="930" cy="294" r="3" fill="#22C55E"/>
+  </g>
+
+  <!-- Node: CBS Parser & Audit -->
+  <rect x="1018" y="206" width="150" height="84" rx="8" fill="#1D2230" stroke="#2B3245" stroke-width="1"/>
+  <text x="1034" y="232" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" fill="#7D87A0">EOD ENGINE</text>
+  <text x="1034" y="254" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13.5" fill="#E6E8EF">CBS Parser</text>
+  <text x="1034" y="274" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#4ADE80">FX + Audit OK</text>
+
+  <!-- Bottom-Left: Structured Banking Ledger Table -->
+  <rect x="88" y="378" width="726" height="326" rx="8" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="112" y="408" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13.5" fill="#E6E8EF">Inter-Branch Cash Transfer Ledger</text>
+  <text x="790" y="408" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#7D87A0">IMMUTABLE EVENT LOG</text>
+  <line x1="88" y1="424" x2="814" y2="424" stroke="#2B3245" stroke-width="1"/>
+
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#6E7891" letter-spacing="0.8">
+    <text x="112" y="448">TXN REF</text>
+    <text x="234" y="448">TRANSFER ROUTE</text>
+    <text x="454" y="448">CURRENCY</text>
+    <text x="634" y="448" text-anchor="end">AMOUNT</text>
+    <text x="790" y="448" text-anchor="end">STATUS</text>
+  </g>
+  <line x1="108" y1="458" x2="794" y2="458" stroke="#2B3245" stroke-width="0.85"/>
+
+  <!-- Ledger Rows -->
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5">
+    <text x="112" y="492" fill="#9CB4FF">CBS-9041</text>
+    <text x="234" y="492" fill="#E6E8EF">HO-VAULT → BR-01</text>
+    <text x="454" y="492" fill="#8C96AD">NPR · 1000x</text>
+    <text x="634" y="492" text-anchor="end" fill="#E6E8EF">12,500,000.00</text>
+    <rect x="698" y="476" width="92" height="22" rx="4" fill="#22C55E" fill-opacity="0.14"/>
+    <text x="744" y="491" text-anchor="middle" font-size="10" fill="#4ADE80">RECONCILED</text>
+    <line x1="108" y1="510" x2="794" y2="510" stroke="#2B3245" stroke-opacity="0.55"/>
+
+    <text x="112" y="544" fill="#9CB4FF">CBS-9042</text>
+    <text x="234" y="544" fill="#E6E8EF">BR-02 → HO-VAULT</text>
+    <text x="454" y="544" fill="#8C96AD">NPR · 500x</text>
+    <text x="634" y="544" text-anchor="end" fill="#E6E8EF">4,850,000.00</text>
+    <rect x="698" y="528" width="92" height="22" rx="4" fill="#22C55E" fill-opacity="0.14"/>
+    <text x="744" y="543" text-anchor="middle" font-size="10" fill="#4ADE80">RECONCILED</text>
+    <line x1="108" y1="562" x2="794" y2="562" stroke="#2B3245" stroke-opacity="0.55"/>
+
+    <text x="112" y="596" fill="#9CB4FF">CBS-9043</text>
+    <text x="234" y="596" fill="#E6E8EF">HO-VAULT → BR-03</text>
+    <text x="454" y="596" fill="#8C96AD">USD · FX-SETT</text>
+    <text x="634" y="596" text-anchor="end" fill="#E6E8EF">45,000.00</text>
+    <rect x="698" y="580" width="92" height="22" rx="4" fill="#4F75FF" fill-opacity="0.2"/>
+    <text x="744" y="595" text-anchor="middle" font-size="10" fill="#9CB4FF">IN TRANSIT</text>
+    <line x1="108" y1="614" x2="794" y2="614" stroke="#2B3245" stroke-opacity="0.55"/>
+
+    <text x="112" y="648" fill="#9CB4FF">CBS-9044</text>
+    <text x="234" y="648" fill="#E6E8EF">BR-01 → EOD CLOSE</text>
+    <text x="454" y="648" fill="#8C96AD">NPR · MIXED</text>
+    <text x="634" y="648" text-anchor="end" fill="#E6E8EF">8,120,000.00</text>
+    <rect x="698" y="632" width="92" height="22" rx="4" fill="#22C55E" fill-opacity="0.14"/>
+    <text x="744" y="647" text-anchor="middle" font-size="10" fill="#4ADE80">RECONCILED</text>
+  </g>
+
+  <!-- Bottom-Right: Denomination Matrix & Audit Emitter -->
+  <rect x="832" y="378" width="360" height="326" rx="8" fill="#13161F" stroke="#2B3245" stroke-width="1"/>
+  <text x="854" y="408" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="13.5" fill="#E6E8EF">Note Denomination Count</text>
+  <line x1="832" y1="424" x2="1192" y2="424" stroke="#2B3245" stroke-width="1"/>
+
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11">
+    <!-- 1000 -->
+    <text x="854" y="456" fill="#E6E8EF">NPR 1,000</text>
+    <text x="1168" y="456" text-anchor="end" fill="#9BA4BA">24,800 notes</text>
+    <rect x="854" y="466" width="314" height="8" rx="4" fill="#1D2230"/>
+    <rect x="854" y="466" width="268" height="8" rx="4" fill="#4F75FF"/>
+
+    <!-- 500 -->
+    <text x="854" y="502" fill="#E6E8EF">NPR 500</text>
+    <text x="1168" y="502" text-anchor="end" fill="#9BA4BA">18,400 notes</text>
+    <rect x="854" y="512" width="314" height="8" rx="4" fill="#1D2230"/>
+    <rect x="854" y="512" width="212" height="8" rx="4" fill="#4F75FF" fill-opacity="0.8"/>
+
+    <!-- 100 -->
+    <text x="854" y="548" fill="#E6E8EF">NPR 100</text>
+    <text x="1168" y="548" text-anchor="end" fill="#9BA4BA">12,250 notes</text>
+    <rect x="854" y="558" width="314" height="8" rx="4" fill="#1D2230"/>
+    <rect x="854" y="558" width="144" height="8" rx="4" fill="#4F75FF" fill-opacity="0.6"/>
+
+    <!-- 50 -->
+    <text x="854" y="594" fill="#E6E8EF">NPR 50</text>
+    <text x="1168" y="594" text-anchor="end" fill="#9BA4BA">6,100 notes</text>
+    <rect x="854" y="604" width="314" height="8" rx="4" fill="#1D2230"/>
+    <rect x="854" y="604" width="84" height="8" rx="4" fill="#4F75FF" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Event Emitter Audit Box -->
+  <rect x="854" y="636" width="314" height="46" rx="6" fill="#1D2230" stroke="#2B3245"/>
+  <circle cx="872" cy="659" r="3.5" fill="#4F75FF"/>
+  <text x="886" y="655" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" fill="#E6E8EF">@nestjs/event-emitter</text>
+  <text x="886" y="671" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" fill="#7D87A0">APPEND-ONLY AUDIT HASH VERIFIED</text>
+
+  <!-- Discreet Bottom-Right Technical Caption -->
+  <text x="1216" y="766" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" fill="#7D87A0" letter-spacing="1.4">CBS VAULT · UI PREVIEW · 16:10</text>
+</svg>

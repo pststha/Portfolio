@@ -542,6 +542,8 @@ ol {
    ========================================================================== */
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -556,11 +558,40 @@ ol {
   letter-spacing: -0.01em;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  will-change: transform;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    110px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.btn--secondary::before {
+  background: radial-gradient(
+    110px circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    var(--accent-soft),
+    transparent 65%
+  );
+}
+
+.btn:hover::before {
+  opacity: 1;
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.975);
 }
 
 .btn--primary {
@@ -573,7 +604,6 @@ ol {
 .btn--primary:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
-  transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
 
@@ -587,7 +617,19 @@ ol {
 .btn--secondary:hover {
   background-color: var(--surface-hover);
   border-color: var(--text-muted);
-  transform: translateY(-1px);
+}
+
+.magnetic-target {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  will-change: transform;
+}
+
+.magnetic-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translate3d(var(--mag-inner-x, 0px), var(--mag-inner-y, 0px), 0);
+  pointer-events: none;
 }
 
 .btn--secondary[data-copied="true"] {
@@ -2610,6 +2652,9 @@ html.js-ready [data-reveal].is-visible:not(.is-revealed) {
   .writing-card:hover,
   .portrait-frame:hover,
   .btn:hover,
+  .btn,
+  .magnetic-target,
+  .magnetic-label,
   .taxonomy-chip:hover,
   .pager-link:hover,
   .stack-card:hover,

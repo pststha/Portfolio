@@ -14,6 +14,7 @@
     initProjectFilters();
     initStackExplorer();
     initInteractiveSpotlights();
+    initMagneticButtons();
     initCopyEmail();
     initMobileMenu();
   };
@@ -456,7 +457,108 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Copy Email (#copyEmailBtn / #copyEmailText)
+     7. Magnetic Buttons (.btn, .theme-toggle, .brand-mark, [data-magnetic])
+     ------------------------------------------------------------------------ */
+  function initMagneticButtons() {
+    if (prefersReducedMotion() || window.matchMedia('(pointer: coarse)').matches) return;
+
+    const targets = Array.from(
+      document.querySelectorAll('.btn, .theme-toggle, .brand-mark, [data-magnetic]')
+    );
+    if (!targets.length) return;
+
+    targets.forEach((el) => {
+      const isCompact = el.classList.contains('theme-toggle') || el.classList.contains('brand-mark');
+      const maxX = Number(el.dataset.magneticX) || (isCompact ? 6 : 11);
+      const maxY = Number(el.dataset.magneticY) || (isCompact ? 6 : 8);
+      const strength = Number(el.dataset.magneticStrength) || (isCompact ? 0.24 : 0.28);
+
+      if (!el.classList.contains('btn')) {
+        el.classList.add('magnetic-target');
+      }
+
+      // Wrap button inner content once for subtle secondary text parallax
+      if (el.classList.contains('btn') && !el.querySelector('.magnetic-label')) {
+        const wrapper = document.createElement('span');
+        wrapper.className = 'magnetic-label';
+        while (el.firstChild) {
+          wrapper.appendChild(el.firstChild);
+        }
+        el.appendChild(wrapper);
+      }
+
+      let curX = 0;
+      let curY = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let rafId = null;
+
+      const tick = () => {
+        const ease = targetX === 0 && targetY === 0 ? 0.14 : 0.22;
+        curX += (targetX - curX) * ease;
+        curY += (targetY - curY) * ease;
+
+        el.style.setProperty('--mag-x', `${curX.toFixed(2)}px`);
+        el.style.setProperty('--mag-y', `${curY.toFixed(2)}px`);
+        el.style.setProperty('--mag-inner-x', `${(curX * 0.35).toFixed(2)}px`);
+        el.style.setProperty('--mag-inner-y', `${(curY * 0.35).toFixed(2)}px`);
+
+        if (Math.abs(targetX - curX) > 0.04 || Math.abs(targetY - curY) > 0.04) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          curX = targetX;
+          curY = targetY;
+          el.style.setProperty('--mag-x', `${curX}px`);
+          el.style.setProperty('--mag-y', `${curY}px`);
+          el.style.setProperty('--mag-inner-x', `${(curX * 0.35).toFixed(2)}px`);
+          el.style.setProperty('--mag-inner-y', `${(curY * 0.35).toFixed(2)}px`);
+          rafId = null;
+        }
+      };
+
+      const startLoop = () => {
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      };
+
+      el.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = el.getBoundingClientRect();
+          // Subtract current magnetic translation so bounds stay anchored to resting position
+          const restLeft = rect.left - curX;
+          const restTop = rect.top - curY;
+          const centerX = restLeft + rect.width / 2;
+          const centerY = restTop + rect.height / 2;
+
+          const dx = (event.clientX - centerX) * strength;
+          const dy = (event.clientY - centerY) * strength;
+
+          targetX = Math.max(-maxX, Math.min(maxX, dx));
+          targetY = Math.max(-maxY, Math.min(maxY, dy));
+
+          el.style.setProperty('--btn-mx', `${(event.clientX - rect.left).toFixed(1)}px`);
+          el.style.setProperty('--btn-my', `${(event.clientY - rect.top).toFixed(1)}px`);
+
+          startLoop();
+        },
+        { passive: true }
+      );
+
+      const reset = () => {
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+      };
+
+      el.addEventListener('pointerleave', reset, { passive: true });
+      el.addEventListener('blur', reset, { passive: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Copy Email (#copyEmailBtn / #copyEmailText)
      ------------------------------------------------------------------------ */
   function initCopyEmail() {
     const button = document.getElementById('copyEmailBtn');

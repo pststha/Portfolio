@@ -1229,9 +1229,12 @@ ol {
   display: flex;
   gap: 1.5rem;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 0.35rem 0.15rem 1rem;
+  padding: 0.5rem 0.15rem 1.25rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;

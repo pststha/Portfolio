@@ -307,7 +307,6 @@
     const track = document.getElementById('workCarouselTrack');
     const prevBtn = document.getElementById('workPrev');
     const nextBtn = document.getElementById('workNext');
-    const counter = document.getElementById('workCounter');
     const dotsWrap = document.getElementById('workDots');
     const navWrap = document.getElementById('workCarouselNav');
     if (!shell || !track) return;
@@ -315,30 +314,44 @@
     const section = shell.closest('section') || document;
     let activeIndex = 0;
     let scrollRaf = null;
+    let programmaticTimer = null;
+    let isProgrammatic = false;
 
     const getVisibleSlides = () =>
       Array.from(track.querySelectorAll('.work-slide')).filter((s) => !s.hidden);
 
-    const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
+    // Distinct scroll positions so every Prev/Next click always shifts by 1 card
+    const getScrollStops = (slides) => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const stops = [];
+      slides.forEach((slide, i) => {
+        const rawLeft = Math.max(0, slide.offsetLeft - track.offsetLeft);
+        const clamped = Math.min(rawLeft, maxScroll);
+        if (i === 0 || clamped - stops[stops.length - 1].left > 8) {
+          stops.push({ left: clamped, slideIndex: i });
+        }
+      });
+      return stops;
+    };
 
-    const updateUI = (slides, idx) => {
-      const total = slides.length;
-      const safeIdx = total > 0 ? Math.max(0, Math.min(idx, total - 1)) : 0;
+    const updateUI = (slides, stopIdx) => {
+      const stops = getScrollStops(slides);
+      const totalStops = stops.length;
+      const safeIdx = totalStops > 0 ? Math.max(0, Math.min(stopIdx, totalStops - 1)) : 0;
       activeIndex = safeIdx;
 
-      if (counter) {
-        counter.textContent = total > 0 ? `${pad2(safeIdx + 1)} / ${pad2(total)}` : '00 / 00';
-      }
+      const canScroll = totalStops > 1;
+      if (prevBtn) prevBtn.disabled = !canScroll;
+      if (nextBtn) nextBtn.disabled = !canScroll;
+      if (navWrap) navWrap.style.visibility = canScroll ? 'visible' : 'hidden';
 
-      if (prevBtn) prevBtn.disabled = total <= 1;
-      if (nextBtn) nextBtn.disabled = total <= 1;
-      if (navWrap) navWrap.style.visibility = total > 0 ? 'visible' : 'hidden';
-
+      const activeSlideIdx = stops[safeIdx] ? stops[safeIdx].slideIndex : 0;
       slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active-slide', i === safeIdx);
+        slide.classList.toggle('is-active-slide', i === activeSlideIdx);
       });
 
       if (dotsWrap) {
+        dotsWrap.hidden = !canScroll;
         dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
           const isCurrent = i === safeIdx;
           dot.classList.toggle('is-active', isCurrent);
@@ -347,32 +360,49 @@
       }
     };
 
-    const goToSlide = (idx, instant = false) => {
+    const goToStop = (idx, instant = false) => {
       const slides = getVisibleSlides();
-      if (!slides.length) return;
-      const wrapped = ((idx % slides.length) + slides.length) % slides.length;
-      const target = slides[wrapped];
-      const left = target.offsetLeft - track.offsetLeft;
+      const stops = getScrollStops(slides);
+      if (!stops.length) return;
+
+      const wrapped = ((idx % stops.length) + stops.length) % stops.length;
+      const targetLeft = stops[wrapped].left;
+
+      isProgrammatic = true;
+      window.clearTimeout(programmaticTimer);
+      programmaticTimer = window.setTimeout(() => {
+        isProgrammatic = false;
+      }, 480);
+
       track.scrollTo({
-        left,
+        left: targetLeft,
         behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
       });
       updateUI(slides, wrapped);
     };
 
+    const stepBy = (delta) => {
+      const slides = getVisibleSlides();
+      const stops = getScrollStops(slides);
+      if (stops.length <= 1) return;
+      goToStop(activeIndex + delta);
+    };
+
     const rebuildDots = () => {
       const slides = getVisibleSlides();
+      const stops = getScrollStops(slides);
       if (dotsWrap) {
         dotsWrap.textContent = '';
-        slides.forEach((slide, i) => {
-          const titleEl = slide.querySelector('.project-title');
-          const titleText = titleEl ? titleEl.textContent.trim() : `Project ${i + 1}`;
+        stops.forEach((stop, i) => {
+          const slide = slides[stop.slideIndex];
+          const titleEl = slide ? slide.querySelector('.project-title') : null;
+          const titleText = titleEl ? titleEl.textContent.trim() : `Slide ${i + 1}`;
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'carousel-dot';
           dot.setAttribute('role', 'tab');
-          dot.setAttribute('aria-label', `Go to ${titleText}`);
-          dot.addEventListener('click', () => goToSlide(i));
+          dot.setAttribute('aria-label', `Show ${titleText}`);
+          dot.addEventListener('click', () => goToStop(i));
           dotsWrap.appendChild(dot);
         });
       }
@@ -381,26 +411,22 @@
 
     const syncFromScroll = () => {
       scrollRaf = null;
+      if (isProgrammatic) return;
       const slides = getVisibleSlides();
-      if (!slides.length) return;
+      const stops = getScrollStops(slides);
+      if (!stops.length) return;
+
       const scrollLeft = track.scrollLeft;
       let nearestIdx = 0;
       let nearestDist = Infinity;
 
-      slides.forEach((slide, i) => {
-        const slideLeft = slide.offsetLeft - track.offsetLeft;
-        const dist = Math.abs(slideLeft - scrollLeft);
+      stops.forEach((stop, i) => {
+        const dist = Math.abs(stop.left - scrollLeft);
         if (dist < nearestDist) {
           nearestDist = dist;
           nearestIdx = i;
         }
       });
-
-      // If scrolled all the way to the right end, highlight the last slide
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll > 10 && scrollLeft >= maxScroll - 8) {
-        nearestIdx = slides.length - 1;
-      }
 
       updateUI(slides, nearestIdx);
     };
@@ -416,20 +442,27 @@
     );
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+      prevBtn.addEventListener('click', () => stepBy(-1));
     }
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
+      nextBtn.addEventListener('click', () => stepBy(1));
     }
 
-    shell.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        goToSlide(activeIndex + 1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        goToSlide(activeIndex - 1);
-      }
+    // Reliable keyboard arrow navigation whenever #work is focused or in viewport
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      const activeTag = (document.activeElement && document.activeElement.tagName) || '';
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+
+      const focusInsideWork = section.contains(document.activeElement);
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const workInView = rect.top < vh * 0.65 && rect.bottom > vh * 0.35;
+
+      if (!focusInsideWork && !workInView) return;
+
+      event.preventDefault();
+      stepBy(event.key === 'ArrowRight' ? 1 : -1);
     });
 
     // Smooth mouse drag-to-scroll with click protection
@@ -442,6 +475,7 @@
       if (event.pointerType !== 'mouse' || event.button !== 0) return;
       isPointerDown = true;
       dragged = false;
+      isProgrammatic = false;
       startX = event.clientX;
       startScrollLeft = track.scrollLeft;
       track.classList.add('is-dragging');
@@ -462,6 +496,7 @@
       if (!isPointerDown) return;
       isPointerDown = false;
       track.classList.remove('is-dragging');
+      syncFromScroll();
     };
 
     window.addEventListener('pointerup', endDrag);
@@ -479,7 +514,22 @@
       true
     );
 
+    let resizeTimer = null;
+    window.addEventListener(
+      'resize',
+      () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          const prev = activeIndex;
+          rebuildDots();
+          goToStop(prev, true);
+        }, 120);
+      },
+      { passive: true }
+    );
+
     section.addEventListener('work:filtered', () => {
+      isProgrammatic = false;
       track.scrollTo({ left: 0, behavior: 'auto' });
       rebuildDots();
     });

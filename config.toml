@@ -27,7 +27,7 @@ linkedin_handle = "linkedin.com/in/prashant-shrestha"
 status_text = "Open to opportunities"
 status_active = true
 availability_note = "Available for full-time software engineering roles and select backend architecture engagements."
-avatar = "images/avatar-placeholder.svg"
+avatar = "images/profile-studio.jpg"
 avatar_alt = "Prashant Shrestha — Full-Stack Software Engineer"
 
 nav = [

@@ -94,7 +94,6 @@
       {% endif %}
 
       <div class="carousel-nav" id="workCarouselNav" aria-label="Carousel controls">
-        <span class="carousel-counter" id="workCounter" aria-live="polite">01 / {% if projects_section.pages | length < 10 %}0{% endif %}{{ projects_section.pages | length }}</span>
         <div class="carousel-arrows">
           <button class="carousel-arrow-btn" id="workPrev" type="button" aria-label="Previous project" data-magnetic data-magnetic-x="6" data-magnetic-y="6">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -174,7 +173,6 @@
 
     <div class="carousel-footer" data-reveal>
       <div class="carousel-dots" id="workDots" role="tablist" aria-label="Select project slide"></div>
-      <span class="carousel-hint">Drag, swipe, or use arrow keys</span>
     </div>
   </div>
 </section>
@@ -338,7 +336,7 @@
         </span>
         <span class="inspector-dot" id="kineticReadoutDot" aria-hidden="true"></span>
         <span class="kinetic-readout-text" id="kineticReadoutText">
-          {{ config.extra.tech_stack | length }} production technologies across 7 categories — hover any logo to inspect
+          {{ config.extra.tech_stack | length }} production technologies across 7 categories<span class="hide-touch"> — hover any logo to inspect</span>
         </span>
       </div>
       <a href="{{ get_url(path='technologies') }}" class="btn btn--secondary btn--sm">

@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 
 {% block title %}404 — {{ config.extra.author }}{% endblock title %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock robots %}
+{% block canonical %}{% endblock canonical %}
+{% block structured_data %}{% endblock structured_data %}
 
 {% block content %}
 <section class="subpage-hero not-found-hero" id="top">

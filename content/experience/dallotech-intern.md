@@ -19,3 +19,6 @@ highlights = [
     "Collaborated in an Agile development environment with daily standups, code reviews, and Git version control workflows."
 ]
 +++
+
+Front-End Intern at Dallotech Pvt. Ltd. (Jun 2023 — Sep 2023, Kathmandu, Nepal), building responsive React.js, Next.js, and Tailwind CSS interfaces from Figma designs and integrating RESTful APIs in an Agile team.
+

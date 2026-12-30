@@ -24,3 +24,6 @@ highlights = [
     "Containerized multi-service applications using Docker & Docker Compose and managed automated GitLab CI/CD deployment pipelines."
 ]
 +++
+
+Full-Stack Developer at Dallotech Pvt. Ltd. (Oct 2023 — Present, Kathmandu, Nepal), architecting and deploying high-throughput web applications and microservices with NestJS, Node.js, TypeScript, Next.js, and React across FinTech, core banking, e-commerce, and enterprise domains.
+

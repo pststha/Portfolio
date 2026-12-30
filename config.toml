@@ -1,9 +1,12 @@
 base_url = "https://www.prashant-stha.com.np"
 title = "Prashant Shrestha — Full-Stack Software Engineer"
 description = "Full-Stack Software Engineer with 3+ years of experience architecting distributed backend services, RESTful APIs, and reactive web applications in TypeScript, NestJS, React, and Next.js."
+author = "Prashant Shrestha"
 default_language = "en"
 compile_sass = false
-minify_html = false
+minify_html = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
 
 taxonomies = [
     { name = "technologies", feed = false },
@@ -29,6 +32,11 @@ status_active = true
 availability_note = "Available for full-time software engineering roles and select backend architecture engagements."
 avatar = "images/profile-studio.jpg"
 avatar_alt = "Prashant Shrestha — Full-Stack Software Engineer"
+og_image = "images/og-cover.png"
+og_image_alt = "Prashant Shrestha — Full-Stack Software Engineer Portfolio"
+current_company = "Dallotech Pvt. Ltd."
+alumni_of = "National College of Engineering, Tribhuvan University"
+seo_keywords = "Prashant Shrestha, Full-Stack Software Engineer, NestJS Developer, TypeScript Engineer, Next.js Developer, React Developer, Backend Architect, Kathmandu Nepal, PostgreSQL, OpenSearch, Redis"
 
 nav = [
     { name = "Work", url = "#work" },

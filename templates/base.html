@@ -1,18 +1,132 @@
+{%- set page_title = config.title -%}
+{%- if page is defined and page.title and page.title != "Home" -%}
+  {%- set page_title = page.title ~ " — " ~ config.extra.author -%}
+{%- elif section is defined and section.title and section.title != "Home" -%}
+  {%- set page_title = section.title ~ " — " ~ config.extra.author -%}
+{%- elif term is defined -%}
+  {%- if taxonomy is defined and taxonomy.name == "tags" -%}
+    {%- set page_title = term.name ~ " Tag — " ~ config.extra.author -%}
+  {%- else -%}
+    {%- set page_title = term.name ~ " Projects & Experience — " ~ config.extra.author -%}
+  {%- endif -%}
+{%- elif taxonomy is defined -%}
+  {%- set page_title = (taxonomy.name | capitalize) ~ " & Stack — " ~ config.extra.author -%}
+{%- endif -%}
+
+{%- set page_desc = config.description -%}
+{%- if page is defined and page.description -%}
+  {%- set page_desc = page.description -%}
+{%- elif section is defined and section.description -%}
+  {%- set page_desc = section.description -%}
+{%- elif term is defined -%}
+  {%- if taxonomy is defined and taxonomy.name == "tags" -%}
+    {%- set page_desc = "Projects, career experience, and technical notes tagged with " ~ term.name ~ " by " ~ config.extra.author ~ "." -%}
+  {%- else -%}
+    {%- set page_desc = "Production projects, engineering work, and experience by " ~ config.extra.author ~ " using " ~ term.name ~ "." -%}
+  {%- endif -%}
+{%- elif taxonomy is defined -%}
+  {%- set page_desc = "Browse production " ~ taxonomy.name ~ " used by " ~ config.extra.author ~ " across FinTech, e-commerce, and enterprise platforms." -%}
+{%- endif -%}
+
+{%- set canonical_url = current_url | default(value=get_url(path='/', trailing_slash=true)) -%}
+{%- set og_img_url = get_url(path=config.extra.og_image | default(value='images/og-cover.png')) -%}
+{%- set og_img_alt = config.extra.og_image_alt | default(value=config.title) -%}
 <!DOCTYPE html>
 <html lang="{{ config.default_language }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{% if page is defined and page.title and page.title != "Home" %}{{ page.title }} — {{ config.extra.author }}{% elif section is defined and section.title and section.title != "Home" %}{{ section.title }} — {{ config.extra.author }}{% elif term is defined %}{{ term.name }} — {{ config.extra.author }}{% elif taxonomy is defined %}{{ taxonomy.name | capitalize }} — {{ config.extra.author }}{% else %}{{ config.title }}{% endif %}{% endblock title %}</title>
-  <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+  <title>{% block title %}{{ page_title }}{% endblock title %}</title>
+  <meta name="description" content="{{ page_desc }}">
   <meta name="author" content="{{ config.extra.author }}">
+  {% if config.extra.seo_keywords is defined %}
+  <meta name="keywords" content="{{ config.extra.seo_keywords }}">
+  {% endif %}
+  {% block robots %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endblock robots %}
+  {% block canonical %}<link rel="canonical" href="{{ canonical_url }}">{% endblock canonical %}
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{% if page is defined and page.title and page.title != "Home" %}{{ page.title }} — {{ config.extra.author }}{% elif section is defined and section.title and section.title != "Home" %}{{ section.title }} — {{ config.extra.author }}{% elif term is defined %}{{ term.name }} — {{ config.extra.author }}{% elif taxonomy is defined %}{{ taxonomy.name | capitalize }} — {{ config.extra.author }}{% else %}{{ config.title }}{% endif %}">
-  <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
-  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
-
+  <!-- Theme & App Metadata -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="{{ get_url(path='site.webmanifest') }}">
   <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='apple-touch-icon.png') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} — Feed" href="{{ get_url(path='atom.xml') }}">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="{{ config.extra.author }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title }}{% endblock og_title %}">
+  <meta property="og:description" content="{{ page_desc }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_img_url }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og_img_alt }}">
+  {% block article_meta %}{% endblock article_meta %}
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_desc }}">
+  <meta name="twitter:image" content="{{ og_img_url }}">
+  <meta name="twitter:image:alt" content="{{ og_img_alt }}">
+
+  <!-- Structured Data (JSON-LD) -->
+  {% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ get_url(path='/', trailing_slash=true) }}#website",
+        "url": {{ get_url(path='/', trailing_slash=true) | json_encode() | safe }},
+        "name": {{ config.title | json_encode() | safe }},
+        "description": {{ config.description | json_encode() | safe }},
+        "inLanguage": "en",
+        "publisher": { "@id": "{{ get_url(path='/', trailing_slash=true) }}#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ get_url(path='/', trailing_slash=true) }}#person",
+        "name": {{ config.extra.author | json_encode() | safe }},
+        "url": {{ get_url(path='/', trailing_slash=true) | json_encode() | safe }},
+        "image": {{ get_url(path=config.extra.avatar) | json_encode() | safe }},
+        "jobTitle": {{ config.extra.role | json_encode() | safe }},
+        "description": {{ config.extra.summary | json_encode() | safe }},
+        "email": {{ ("mailto:" ~ config.extra.email) | json_encode() | safe }},
+        "telephone": {{ config.extra.phone | json_encode() | safe }},
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": {{ config.extra.current_company | default(value="Dallotech Pvt. Ltd.") | json_encode() | safe }}
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": {{ config.extra.alumni_of | default(value="Tribhuvan University") | json_encode() | safe }}
+        },
+        "sameAs": [
+          {{ config.extra.github | json_encode() | safe }},
+          {{ config.extra.linkedin | json_encode() | safe }}
+        ],
+        "knowsAbout": [
+          {% for item in config.extra.tech_stack %}
+            {{ item.name | json_encode() | safe }}{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }
+    ]
+  }
+  </script>
+  {% endblock structured_data %}
 
   <script>
     (function() {
@@ -102,9 +216,10 @@
       </div>
 
       <nav class="footer-links" aria-label="Footer">
-        <a href="{{ config.extra.github }}" class="text-link" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ config.extra.linkedin }}" class="text-link" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{{ config.extra.github }}" class="text-link" target="_blank" rel="noopener me">GitHub</a>
+        <a href="{{ config.extra.linkedin }}" class="text-link" target="_blank" rel="noopener me">LinkedIn</a>
         <a href="mailto:{{ config.extra.email }}" class="text-link">Email</a>
+        <a href="{{ get_url(path='atom.xml') }}" class="text-link">Feed</a>
         <a href="#top" class="text-link">Back to top <span aria-hidden="true">↑</span></a>
       </nav>
     </div>

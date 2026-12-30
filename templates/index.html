@@ -44,9 +44,11 @@
           <img
             src="{{ get_url(path=config.extra.avatar | default(value='images/avatar-placeholder.svg')) }}"
             alt="{{ config.extra.avatar_alt | default(value=config.extra.author) }}"
-            width="600"
-            height="720"
+            width="864"
+            height="1152"
             loading="eager"
+            fetchpriority="high"
+            decoding="async"
           >
         </div>
 
@@ -332,7 +334,7 @@
     <div class="kinetic-footer-bar" data-reveal>
       <div class="kinetic-readout" id="kineticReadout" aria-live="polite">
         <span class="kinetic-readout-icon" id="kineticReadoutIcon" hidden>
-          <img id="kineticReadoutImg" src="" alt="" width="20" height="20" class="tech-logo">
+          <img id="kineticReadoutImg" alt="" width="20" height="20" class="tech-logo">
         </span>
         <span class="inspector-dot" id="kineticReadoutDot" aria-hidden="true"></span>
         <span class="kinetic-readout-text" id="kineticReadoutText">

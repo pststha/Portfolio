@@ -1,0 +1,21 @@
+{
+  "name": "Prashant Shrestha — Full-Stack Software Engineer",
+  "short_name": "Prashant Shrestha",
+  "description": "Full-Stack Software Engineer with 3+ years of experience architecting distributed backend services, RESTful APIs, and reactive web applications in TypeScript, NestJS, React, and Next.js.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0C0F",
+  "theme_color": "#254EDB",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

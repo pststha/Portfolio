@@ -1,0 +1,25 @@
+# Prashant Shrestha — Full-Stack Software Engineer
+
+> Full-Stack Software Engineer based in Kathmandu, Nepal with 3+ years of production experience architecting distributed backend services, high-throughput RESTful APIs, and reactive web applications using TypeScript, NestJS, Node.js, React (18/19), and Next.js (14/15).
+
+- Website: https://www.prashant-stha.com.np/
+- Resume PDF: https://www.prashant-stha.com.np/resume.pdf
+- GitHub: https://github.com/pststha
+- LinkedIn: https://linkedin.com/in/prashant-shrestha-b9727a261
+- Email: pst.stha123456@gmail.com
+
+## Featured Projects
+- [Tathyanka — Financial & Stock Analytics Platform](https://www.prashant-stha.com.np/projects/tathyanka/): End-to-end capital market analytics platform with real-time stock analysis, mutual fund NAV tracking, dual-calendar (AD/BS) support, and automated cron ratio ingestion.
+- [Dexe E-Commerce Platform](https://www.prashant-stha.com.np/projects/dexe-ecommerce/): Multi-tenant NestJS 11 e-commerce backend with Razorpay transactional payments, Shiprocket logistics integration, and 40% database query reduction via Redis caching.
+- [Vault & Core Banking Management System (CBS)](https://www.prashant-stha.com.np/projects/cbs-vault/): Enterprise banking cash management backend with MSSQL/MySQL ledgers, LDAP / Active Directory authentication, event-driven audit logging, and zero-discrepancy daily closing.
+- [IOE Examination Package Management System (EPMS)](https://www.prashant-stha.com.np/projects/ioe-epms/): Full-stack Clean/Hexagonal Architecture system digitizing the exam package lifecycle and examiner remuneration vouchers for the Institute of Engineering (IOE), Tribhuvan University.
+- [Samiksha Publication E-Commerce Platform](https://www.prashant-stha.com.np/projects/samiksha/): Next.js 15 & NestJS book distribution platform with OpenSearch full-text search and 4 payment gateways (eSewa, Khalti, ConnectIPS .pfx signing, Stripe) at 100% settlement reliability.
+
+## Experience
+- [Full-Stack Developer — Dallotech Pvt. Ltd. (Oct 2023 – Present)](https://www.prashant-stha.com.np/experience/dallotech-fullstack/): Hexagonal/Clean Architecture (-35% coupling), multi-tier Redis caching (-45% latency), PostgreSQL/MSSQL/MySQL, Docker, AWS (S3, SES), GitLab CI/CD.
+- [Front-End Intern — Dallotech Pvt. Ltd. (Jun 2023 – Sep 2023)](https://www.prashant-stha.com.np/experience/dallotech-intern/): React.js, Next.js, Tailwind CSS, REST API integration.
+
+## Technical Stack & Writing
+- [All 48 Technologies & Integrations](https://www.prashant-stha.com.np/technologies/)
+- [Implementing Hexagonal Architecture in NestJS](https://www.prashant-stha.com.np/writing/hexagonal-architecture-in-nestjs/)
+- [Atom Feed](https://www.prashant-stha.com.np/atom.xml)

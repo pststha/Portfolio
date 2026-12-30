@@ -82,6 +82,7 @@ tech_stack = [
 
     # Data Visualization
     { name = "Highcharts", category = "Data Viz", logo = "images/logos/highcharts.svg", note = "Interactive stock & market charts", row = 2, term = "highcharts", terms = ["highcharts"] },
+    { name = "ApexCharts", category = "Data Viz", logo = "images/logos/apexcharts.svg", note = "Modern interactive financial charts", row = 1, term = "apexcharts", terms = ["apexcharts"] },
     { name = "D3.js", category = "Data Viz", logo = "images/logos/d3js.svg", note = "Custom financial visualizations", row = 2, term = "d3-js", terms = ["d3-js"] },
     { name = "Chart.js", category = "Data Viz", logo = "images/logos/chartjs.svg", note = "Lightweight analytical charts", row = 3 },
     { name = "Plotly.js", category = "Data Viz", logo = "images/logos/plotly.svg", note = "Interactive analytical plots", row = 3, term = "plotly", terms = ["plotly"] },
@@ -97,22 +98,21 @@ tech_stack = [
 
     # Integrations & Security
     { name = "Razorpay", category = "Integrations", logo = "images/logos/razorpay.svg", note = "Transactional webhooks & payments", row = 1, term = "razorpay", terms = ["razorpay"] },
+    { name = "eSewa", category = "Integrations", logo = "images/logos/esewa.png", note = "Digital wallet checkout integration", row = 1, term = "esewa", terms = ["esewa"] },
+    { name = "Khalti", category = "Integrations", logo = "images/logos/khalti.png", note = "Payment verification & webhooks", row = 2, term = "khalti", terms = ["khalti"] },
+    { name = "ConnectIPS", category = "Integrations", logo = "images/logos/connectips.png", note = "Cryptographic .pfx payment signing", row = 3, term = "connectips", terms = ["connectips"] },
     { name = "Stripe", category = "Integrations", logo = "images/logos/stripe.svg", note = "Global payment processing", row = 2, term = "stripe", terms = ["stripe"] },
-    { name = "Sentry", category = "Integrations", logo = "images/logos/sentry.svg", dark_mode = "hue-invert", note = "Production error observability", row = 2, term = "sentry", terms = ["sentry"] },
+    { name = "Shiprocket", category = "Integrations", logo = "images/logos/shiprocket.png", note = "Automated dispatch & AWB generation", row = 3, term = "shiprocket", terms = ["shiprocket"] },
+    { name = "Sparrow SMS", category = "Integrations", logo = "images/logos/sparrowsms.png", note = "Automated order status SMS alerts", row = 2, term = "sparrow-sms", terms = ["sparrow-sms"] },
+    { name = "Sentry", category = "Integrations", logo = "images/logos/sentry.svg", dark_mode = "hue-invert", note = "Production error observability", row = 3, term = "sentry", terms = ["sentry"] },
     { name = "JWT Auth", category = "Integrations", logo = "images/logos/jwt.svg", note = "Refresh tokens & RBAC guards", row = 3 }
 ]
 
 additional_capabilities = [
     { name = "Clean / Hexagonal Architecture", term = "clean-architecture", note = "Domain-isolated backend services" },
-    { name = "eSewa Payment Gateway", term = "esewa", note = "Digital wallet checkout integration" },
-    { name = "Khalti Payment Gateway", term = "khalti", note = "Payment verification & webhooks" },
-    { name = "ConnectIPS (.pfx Signing)", term = "connectips", note = "Cryptographic certificate payloads" },
-    { name = "Shiprocket Logistics API", term = "shiprocket", note = "Automated dispatch & AWB generation" },
     { name = "LDAP / Active Directory", term = "ldap-active-directory", note = "Enterprise directory authentication" },
-    { name = "ApexCharts", term = "apexcharts", note = "Interactive market analytics charts" },
     { name = "KaTeX", term = "katex", note = "Fast mathematical typesetting" },
     { name = "React-PDF", term = "react-pdf", note = "Automated voucher PDF generation" },
-    { name = "Sparrow SMS API", term = "sparrow-sms", note = "Automated order status SMS alerts" },
     { name = "Event-Emitter Audit Trails", term = "event-emitter", note = "Decoupled immutable audit logging" },
     { name = "Excel / Cron Pipelines", term = "excel-cron", note = "Automated market & CBS reconciliation" }
 ]

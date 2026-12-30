@@ -12,6 +12,7 @@
     initScrollUI();
     initScrollReveals();
     initProjectFilters();
+    initKineticStack();
     initStackExplorer();
     initInteractiveSpotlights();
     initMagneticButtons();
@@ -295,7 +296,67 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Technical Stack Explorer (#stackFilters / #stackGrid)
+     5a. Homepage Kinetic Logo Marquee Readout (#kineticStack)
+     ------------------------------------------------------------------------ */
+  function initKineticStack() {
+    const stage = document.getElementById('kineticStack');
+    const readoutText = document.getElementById('kineticReadoutText');
+    const readoutIcon = document.getElementById('kineticReadoutIcon');
+    const readoutImg = document.getElementById('kineticReadoutImg');
+    const readoutDot = document.getElementById('kineticReadoutDot');
+    const footerBar = readoutText ? readoutText.closest('.kinetic-footer-bar') : null;
+    if (!stage || !readoutText) return;
+
+    const defaultMessage = readoutText.textContent.trim();
+
+    const showTech = (pill) => {
+      const name = pill.getAttribute('data-tech-name') || '';
+      const cat = pill.getAttribute('data-tech-cat') || '';
+      const note = pill.getAttribute('data-tech-note') || '';
+      const logo = pill.getAttribute('data-tech-logo') || '';
+      const darkMode = pill.getAttribute('data-tech-dark') || 'normal';
+
+      readoutText.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      readoutText.appendChild(strong);
+      readoutText.appendChild(document.createTextNode(` · ${cat} — ${note}`));
+
+      if (readoutIcon && readoutImg && logo) {
+        readoutImg.src = logo;
+        readoutImg.className = 'tech-logo';
+        if (darkMode !== 'normal') {
+          readoutImg.classList.add(`tech-logo--${darkMode}`);
+        }
+        readoutIcon.hidden = false;
+        if (readoutDot) readoutDot.hidden = true;
+      }
+
+      if (footerBar) footerBar.classList.add('is-active');
+    };
+
+    const resetTech = () => {
+      readoutText.textContent = defaultMessage;
+      if (readoutIcon) readoutIcon.hidden = true;
+      if (readoutDot) readoutDot.hidden = false;
+      if (footerBar) footerBar.classList.remove('is-active');
+    };
+
+    stage.querySelectorAll('.marquee-pill').forEach((pill) => {
+      pill.addEventListener('mouseenter', () => showTech(pill));
+      pill.addEventListener('focus', () => showTech(pill));
+    });
+
+    stage.addEventListener('mouseleave', resetTech);
+    stage.addEventListener('focusout', (event) => {
+      if (!stage.contains(event.relatedTarget)) {
+        resetTech();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5b. Dedicated /technologies/ Explorer (#stackFilters / #stackSearch / #stackGrid)
      ------------------------------------------------------------------------ */
   function initStackExplorer() {
     const filterContainer = document.getElementById('stackFilters');
@@ -304,121 +365,120 @@
 
     const buttons = Array.from(filterContainer.querySelectorAll('[data-stack-filter]'));
     const cards = Array.from(grid.querySelectorAll('.stack-card[data-category]'));
-    const inspector = document.getElementById('stackInspector');
-    const inspectorText = document.getElementById('stackInspectorText');
+    const searchInput = document.getElementById('stackSearch');
+    const countLabel = document.getElementById('stackCount');
+    const emptyBox = document.getElementById('stackEmpty');
+    const resetBtn = document.getElementById('stackResetBtn');
     if (!buttons.length || !cards.length) return;
 
+    let activeCategory = 'all';
     let filterTimer = null;
-    let selectedCard = null;
 
-    const updateInspector = (card) => {
-      if (!inspector || !inspectorText) return;
-      if (!card) {
-        inspector.classList.remove('is-active');
-        inspectorText.textContent = 'Select or hover a technology to inspect production usage';
-        return;
-      }
-      const name = card.getAttribute('data-name') || '';
-      const category = card.getAttribute('data-category') || '';
-      const note = card.getAttribute('data-note') || '';
-      inspector.classList.add('is-active');
-      inspectorText.textContent = '';
-      const strong = document.createElement('strong');
-      strong.textContent = name;
-      inspectorText.appendChild(strong);
-      inspectorText.appendChild(document.createTextNode(` · ${category} — ${note}`));
-    };
+    const applyFilters = (instant) => {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      window.clearTimeout(filterTimer);
 
-    cards.forEach((card) => {
-      card.addEventListener('mouseenter', () => updateInspector(card));
-      card.addEventListener('focus', () => updateInspector(card));
-      card.addEventListener('mouseleave', () => updateInspector(selectedCard));
-      card.addEventListener('click', () => {
-        if (selectedCard === card) {
-          card.classList.remove('is-selected');
-          selectedCard = null;
-          updateInspector(null);
-        } else {
-          if (selectedCard) selectedCard.classList.remove('is-selected');
-          selectedCard = card;
-          card.classList.add('is-selected');
-          updateInspector(card);
+      const matchesCard = (card) => {
+        const cat = (card.getAttribute('data-category') || '').toLowerCase();
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        const note = (card.getAttribute('data-note') || '').toLowerCase();
+        const catOk = activeCategory === 'all' || cat === activeCategory;
+        const queryOk = !query || name.includes(query) || note.includes(query) || cat.includes(query);
+        return catOk && queryOk;
+      };
+
+      const toHide = [];
+      const toShow = [];
+
+      cards.forEach((card) => {
+        if (matchesCard(card)) {
+          toShow.push(card);
+        } else if (!card.hidden) {
+          toHide.push(card);
         }
       });
-    });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${toShow.length} of ${cards.length}`;
+      }
+      if (emptyBox) {
+        emptyBox.hidden = toShow.length > 0;
+      }
+
+      if (instant || prefersReducedMotion()) {
+        cards.forEach((card) => {
+          const match = matchesCard(card);
+          card.classList.remove('is-filtering-out');
+          card.hidden = !match;
+          if (match) {
+            card.style.removeProperty('--reveal-delay');
+            card.classList.add('is-visible', 'is-revealed');
+          }
+        });
+        return;
+      }
+
+      toHide.forEach((card) => {
+        card.style.removeProperty('--reveal-delay');
+        card.classList.add('is-visible', 'is-revealed', 'is-filtering-out');
+      });
+
+      const revealMatches = () => {
+        toHide.forEach((card) => {
+          card.hidden = true;
+          card.classList.remove('is-filtering-out');
+        });
+
+        toShow.forEach((card) => {
+          const wasHidden = card.hidden;
+          card.style.removeProperty('--reveal-delay');
+          card.classList.add('is-visible', 'is-revealed');
+          if (wasHidden) {
+            card.classList.add('is-filtering-out');
+            card.hidden = false;
+            void card.offsetWidth;
+            card.classList.remove('is-filtering-out');
+          } else {
+            card.classList.remove('is-filtering-out');
+          }
+        });
+      };
+
+      if (toHide.length) {
+        filterTimer = window.setTimeout(revealMatches, 140);
+      } else {
+        revealMatches();
+      }
+    };
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const filter = (button.getAttribute('data-stack-filter') || 'all').toLowerCase();
-
+        activeCategory = (button.getAttribute('data-stack-filter') || 'all').toLowerCase();
         buttons.forEach((btn) => {
           const active = btn === button;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
-
-        window.clearTimeout(filterTimer);
-
-        if (prefersReducedMotion()) {
-          cards.forEach((card) => {
-            const cat = (card.getAttribute('data-category') || '').toLowerCase();
-            const match = filter === 'all' || cat === filter;
-            card.classList.remove('is-filtering-out');
-            card.hidden = !match;
-            if (match) {
-              card.style.removeProperty('--reveal-delay');
-              card.classList.add('is-visible', 'is-revealed');
-            }
-          });
-          return;
-        }
-
-        const toHide = [];
-        const toShow = [];
-
-        cards.forEach((card) => {
-          const cat = (card.getAttribute('data-category') || '').toLowerCase();
-          const match = filter === 'all' || cat === filter;
-          if (match) {
-            toShow.push(card);
-          } else if (!card.hidden) {
-            toHide.push(card);
-          }
-        });
-
-        toHide.forEach((card) => {
-          card.style.removeProperty('--reveal-delay');
-          card.classList.add('is-visible', 'is-revealed', 'is-filtering-out');
-        });
-
-        const revealMatches = () => {
-          toHide.forEach((card) => {
-            card.hidden = true;
-            card.classList.remove('is-filtering-out');
-          });
-
-          toShow.forEach((card) => {
-            const wasHidden = card.hidden;
-            card.style.removeProperty('--reveal-delay');
-            card.classList.add('is-visible', 'is-revealed');
-            if (wasHidden) {
-              card.classList.add('is-filtering-out');
-              card.hidden = false;
-              void card.offsetWidth;
-              card.classList.remove('is-filtering-out');
-            } else {
-              card.classList.remove('is-filtering-out');
-            }
-          });
-        };
-
-        if (toHide.length) {
-          filterTimer = window.setTimeout(revealMatches, 150);
-        } else {
-          revealMatches();
-        }
+        applyFilters(false);
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => applyFilters(true));
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        if (searchInput) searchInput.value = '';
+        buttons.forEach((btn) => {
+          const active = (btn.getAttribute('data-stack-filter') || '').toLowerCase() === 'all';
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        applyFilters(true);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------

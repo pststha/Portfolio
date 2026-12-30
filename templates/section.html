@@ -17,25 +17,25 @@
 
 <section class="section">
   <div class="container">
-    <div class="edu-list">
+    <div class="entry-list">
       {% for page in section.pages %}
-        <article class="edu-row" data-reveal>
-          <div class="edu-period">
+        <article class="entry-row spotlight-card" data-reveal>
+          <div class="entry-period">
             {% if page.extra.period is defined %}
               {{ page.extra.period }}
             {% elif page.date %}
               {{ page.date | date(format="%Y-%m-%d") }}
             {% endif %}
           </div>
-          <div class="edu-main">
-            <h2 class="edu-title">
+          <div class="entry-main">
+            <h2 class="entry-title">
               <a href="{{ page.permalink }}">{{ page.title }}</a>
             </h2>
             {% if page.description %}
-              <p class="edu-institution">{{ page.description }}</p>
+              <p class="entry-desc">{{ page.description }}</p>
             {% endif %}
           </div>
-          <div class="edu-location">
+          <div class="entry-action">
             <a href="{{ page.permalink }}" class="card-link">View <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>

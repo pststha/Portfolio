@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set stack_groups = config.extra.tech_stack | group_by(attribute="category") %}
+
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Technologies</span>
+    </nav>
+    <h1 class="subpage-title">Technologies &amp; Stack</h1>
+    <p class="subpage-lead">
+      Production languages, frameworks, databases, visualization libraries, and cloud infrastructure powering my engineering work. Select any linked technology to inspect matching projects and roles.
+    </p>
+    <div class="meta-chips">
+      <span class="tag tag--subtle">{{ config.extra.tech_stack | length }} core technologies</span>
+      <span class="tag tag--subtle">{{ stack_groups | length }} categories</span>
+      <span class="tag tag--subtle">{{ terms | length }} indexed tags</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stack-toolbar" data-reveal>
+      <div class="filter-row" id="stackFilters" role="tablist" aria-label="Filter technologies by category">
+        <button class="filter-btn is-active" type="button" data-stack-filter="all" role="tab" aria-selected="true">
+          All ({{ config.extra.tech_stack | length }})
+        </button>
+        {% for cat, cat_items in stack_groups %}
+          <button class="filter-btn" type="button" data-stack-filter="{{ cat }}" role="tab" aria-selected="false">
+            {{ cat }} ({{ cat_items | length }})
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="stack-toolbar-right">
+        <label class="stack-search-box" for="stackSearch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="stackSearch"
+            class="stack-search-input"
+            placeholder="Filter stack (e.g. NestJS, Redis, AWS)..."
+            autocomplete="off"
+            aria-label="Search technologies"
+          >
+        </label>
+        <span class="stack-count-label" id="stackCount" aria-live="polite">
+          Showing {{ config.extra.tech_stack | length }} of {{ config.extra.tech_stack | length }}
+        </span>
+      </div>
+    </div>
+
+    <div class="stack-grid" id="stackGrid">
+      {% for item in config.extra.tech_stack %}
+        {% set_global matched_url = "" %}
+        {% set_global matched_count = 0 %}
+        {% for t in terms %}
+          {% if item.term is defined and t.slug == item.term %}
+            {% set_global matched_url = t.permalink %}
+          {% endif %}
+          {% if item.terms is defined and t.slug in item.terms %}
+            {% set_global matched_count = matched_count + (t.pages | length) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if matched_url != "" %}
+          <a
+            href="{{ matched_url }}"
+            class="stack-card stack-card--linked spotlight-card"
+            data-category="{{ item.category }}"
+            data-name="{{ item.name }}"
+            data-note="{{ item.note }}"
+            data-reveal
+          >
+        {% else %}
+          <div
+            class="stack-card spotlight-card"
+            data-category="{{ item.category }}"
+            data-name="{{ item.name }}"
+            data-note="{{ item.note }}"
+            data-reveal
+          >
+        {% endif %}
+            <span class="stack-icon-well">
+              <img
+                src="{{ get_url(path=item.logo) }}"
+                alt="{{ item.name }} logo"
+                width="32"
+                height="32"
+                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+              >
+            </span>
+
+            <span class="stack-card-info">
+              <span class="stack-card-top">
+                <span class="stack-card-name">{{ item.name }}</span>
+                <span class="stack-card-badge">{{ item.category }}</span>
+              </span>
+              <span class="stack-card-note">{{ item.note }}</span>
+              {% if matched_url != "" %}
+                <span class="stack-card-meta">
+                  <span>{{ matched_count }} {% if matched_count == 1 %}related entry{% else %}related entries{% endif %}</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </span>
+              {% endif %}
+            </span>
+        {% if matched_url != "" %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="stack-empty" id="stackEmpty" hidden>
+      <p>No technologies matched your current filter.</p>
+      <button type="button" class="btn btn--secondary btn--sm" id="stackResetBtn">Reset filters</button>
+    </div>
+  </div>
+</section>
+
+{% if config.extra.additional_capabilities is defined and config.extra.additional_capabilities | length > 0 %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <span class="eyebrow">Specialized Systems</span>
+        <h2 class="section-title">Architecture &amp; regional integrations</h2>
+      </div>
+    </div>
+
+    <div class="capability-grid">
+      {% for cap in config.extra.additional_capabilities %}
+        {% set_global cap_url = "" %}
+        {% set_global cap_count = 0 %}
+        {% for t in terms %}
+          {% if cap.term is defined and t.slug == cap.term %}
+            {% set_global cap_url = t.permalink %}
+            {% set_global cap_count = t.pages | length %}
+          {% endif %}
+        {% endfor %}
+
+        {% if cap_url != "" %}
+          <a href="{{ cap_url }}" class="capability-card spotlight-card" data-reveal>
+        {% else %}
+          <div class="capability-card spotlight-card" data-reveal>
+        {% endif %}
+            <div class="capability-card-head">
+              <h3 class="capability-card-title">{{ cap.name }}</h3>
+              {% if cap_count > 0 %}
+                <span class="taxonomy-count">{{ cap_count }}</span>
+              {% endif %}
+            </div>
+            <p class="capability-card-note">{{ cap.note }}</p>
+            {% if cap_url != "" %}
+              <span class="card-link">Inspect projects <span class="arrow" aria-hidden="true">→</span></span>
+            {% endif %}
+        {% if cap_url != "" %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock content %}

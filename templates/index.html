@@ -196,8 +196,7 @@
   </div>
 </section>
 
-<!-- TECHNICAL STACK (ANIMATED OFFICIAL LOGOS & INTERACTIVE EXPLORER) -->
-{% set stack_groups = config.extra.tech_stack | group_by(attribute="category") %}
+<!-- TECHNICAL STACK (SLEEK 3-ROW KINETIC OFFICIAL LOGO SHOWCASE) -->
 <section class="section section--alt stack-section" id="skills">
   <div class="container">
     <div class="section-header" data-reveal>
@@ -205,141 +204,120 @@
         <span class="eyebrow">03 · Technical Stack</span>
         <h2 class="section-title">Tools &amp; technologies in production</h2>
       </div>
-      <a href="{{ get_url(path='technologies') }}" class="text-link">Browse all technologies <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="{{ get_url(path='technologies') }}" class="text-link">Explore full stack ({{ config.extra.tech_stack | length }}) <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 
-  <!-- Dual-Row Sleek Official Logo Marquee -->
-  <div class="logo-marquee-wrap" data-reveal aria-label="Technology logos marquee">
-    <div class="logo-marquee-track logo-marquee-track--left">
-      <div class="logo-marquee-group">
-        {% for item in config.extra.tech_stack %}
-          {% if item.row == 1 %}
-            <div class="marquee-pill">
-              <img
-                src="{{ get_url(path=item.logo) }}"
-                alt="{{ item.name }}"
-                width="24"
-                height="24"
-                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
-              >
-              <span>{{ item.name }}</span>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-      <div class="logo-marquee-group" aria-hidden="true">
-        {% for item in config.extra.tech_stack %}
-          {% if item.row == 1 %}
-            <div class="marquee-pill">
-              <img
-                src="{{ get_url(path=item.logo) }}"
-                alt=""
-                width="24"
-                height="24"
-                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
-              >
-              <span>{{ item.name }}</span>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
+  <div class="kinetic-stack-stage" id="kineticStack" data-reveal>
+    <div class="kinetic-backdrop" aria-hidden="true"></div>
 
-    <div class="logo-marquee-track logo-marquee-track--right">
-      <div class="logo-marquee-group">
-        {% for item in config.extra.tech_stack %}
-          {% if item.row == 2 %}
-            <div class="marquee-pill">
-              <img
-                src="{{ get_url(path=item.logo) }}"
-                alt="{{ item.name }}"
-                width="24"
-                height="24"
-                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
-              >
-              <span>{{ item.name }}</span>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-      <div class="logo-marquee-group" aria-hidden="true">
-        {% for item in config.extra.tech_stack %}
-          {% if item.row == 2 %}
-            <div class="marquee-pill">
-              <img
-                src="{{ get_url(path=item.logo) }}"
-                alt=""
-                width="24"
-                height="24"
-                class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
-              >
-              <span>{{ item.name }}</span>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive Filterable Logo Explorer -->
-  <div class="container">
-    <div class="stack-controls" data-reveal>
-      <div class="filter-row" id="stackFilters" role="tablist" aria-label="Filter technologies by category">
-        <button class="filter-btn is-active" type="button" data-stack-filter="all" role="tab" aria-selected="true">
-          All ({{ config.extra.tech_stack | length }})
-        </button>
-        {% for cat, cat_items in stack_groups %}
-          <button class="filter-btn" type="button" data-stack-filter="{{ cat }}" role="tab" aria-selected="false">
-            {{ cat }} ({{ cat_items | length }})
-          </button>
-        {% endfor %}
-      </div>
-
-      <div class="stack-inspector" id="stackInspector" aria-live="polite">
-        <span class="inspector-dot" aria-hidden="true"></span>
-        <span class="inspector-text" id="stackInspectorText">Select or hover a technology to inspect production usage</span>
-      </div>
-    </div>
-
-    <div class="stack-grid" id="stackGrid">
-      {% for item in config.extra.tech_stack %}
-        <button
-          type="button"
-          class="stack-card spotlight-card"
-          data-category="{{ item.category }}"
-          data-name="{{ item.name }}"
-          data-note="{{ item.note }}"
-          data-reveal
-        >
-          <span class="stack-icon-well">
-            <img
-              src="{{ get_url(path=item.logo) }}"
-              alt="{{ item.name }} logo"
-              width="32"
-              height="32"
-              class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
-            >
-          </span>
-          <span class="stack-card-info">
-            <span class="stack-card-name">{{ item.name }}</span>
-            <span class="stack-card-note">{{ item.note }}</span>
-          </span>
-          <span class="stack-card-cat">{{ item.category }}</span>
-        </button>
+    <div class="logo-marquee-wrap" aria-label="Production technology logos">
+      {% for row_num in [1, 2, 3] %}
+        {% set direction = "left" %}
+        {% if row_num == 2 %}{% set direction = "right" %}{% endif %}
+        <div class="logo-marquee-track logo-marquee-track--{{ direction }} logo-marquee-track--r{{ row_num }}">
+          <div class="logo-marquee-group">
+            {% for item in config.extra.tech_stack %}
+              {% if item.row == row_num %}
+                {% if item.term is defined %}
+                  <a
+                    href="{{ get_url(path='technologies/' ~ item.term ~ '/') }}"
+                    class="marquee-pill"
+                    data-tech-name="{{ item.name }}"
+                    data-tech-cat="{{ item.category }}"
+                    data-tech-note="{{ item.note }}"
+                    data-tech-logo="{{ get_url(path=item.logo) }}"
+                    data-tech-dark="{{ item.dark_mode | default(value='normal') }}"
+                  >
+                {% else %}
+                  <span
+                    class="marquee-pill"
+                    tabindex="0"
+                    data-tech-name="{{ item.name }}"
+                    data-tech-cat="{{ item.category }}"
+                    data-tech-note="{{ item.note }}"
+                    data-tech-logo="{{ get_url(path=item.logo) }}"
+                    data-tech-dark="{{ item.dark_mode | default(value='normal') }}"
+                  >
+                {% endif %}
+                    <img
+                      src="{{ get_url(path=item.logo) }}"
+                      alt="{{ item.name }}"
+                      width="24"
+                      height="24"
+                      class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+                    >
+                    <span class="marquee-pill-name">{{ item.name }}</span>
+                    <span class="marquee-pill-cat">{{ item.category }}</span>
+                {% if item.term is defined %}
+                  </a>
+                {% else %}
+                  </span>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="logo-marquee-group" aria-hidden="true">
+            {% for item in config.extra.tech_stack %}
+              {% if item.row == row_num %}
+                {% if item.term is defined %}
+                  <a
+                    href="{{ get_url(path='technologies/' ~ item.term ~ '/') }}"
+                    class="marquee-pill"
+                    tabindex="-1"
+                    data-tech-name="{{ item.name }}"
+                    data-tech-cat="{{ item.category }}"
+                    data-tech-note="{{ item.note }}"
+                    data-tech-logo="{{ get_url(path=item.logo) }}"
+                    data-tech-dark="{{ item.dark_mode | default(value='normal') }}"
+                  >
+                {% else %}
+                  <span
+                    class="marquee-pill"
+                    data-tech-name="{{ item.name }}"
+                    data-tech-cat="{{ item.category }}"
+                    data-tech-note="{{ item.note }}"
+                    data-tech-logo="{{ get_url(path=item.logo) }}"
+                    data-tech-dark="{{ item.dark_mode | default(value='normal') }}"
+                  >
+                {% endif %}
+                    <img
+                      src="{{ get_url(path=item.logo) }}"
+                      alt=""
+                      width="24"
+                      height="24"
+                      class="tech-logo{% if item.dark_mode is defined %} tech-logo--{{ item.dark_mode }}{% endif %}"
+                    >
+                    <span class="marquee-pill-name">{{ item.name }}</span>
+                    <span class="marquee-pill-cat">{{ item.category }}</span>
+                {% if item.term is defined %}
+                  </a>
+                {% else %}
+                  </span>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
       {% endfor %}
     </div>
+  </div>
 
-    {% if config.extra.additional_capabilities is defined and config.extra.additional_capabilities | length > 0 %}
-      <div class="capabilities-strip" data-reveal>
-        <span class="eyebrow">Architecture &amp; Regional Integrations</span>
-        <div class="tag-list">
-          {% for cap in config.extra.additional_capabilities %}
-            <span class="tag tag--subtle">{{ cap }}</span>
-          {% endfor %}
-        </div>
+  <div class="container">
+    <div class="kinetic-footer-bar" data-reveal>
+      <div class="kinetic-readout" id="kineticReadout" aria-live="polite">
+        <span class="kinetic-readout-icon" id="kineticReadoutIcon" hidden>
+          <img id="kineticReadoutImg" src="" alt="" width="20" height="20" class="tech-logo">
+        </span>
+        <span class="inspector-dot" id="kineticReadoutDot" aria-hidden="true"></span>
+        <span class="kinetic-readout-text" id="kineticReadoutText">
+          {{ config.extra.tech_stack | length }} production technologies across 7 categories — hover any logo to inspect
+        </span>
       </div>
-    {% endif %}
+      <a href="{{ get_url(path='technologies') }}" class="btn btn--secondary btn--sm">
+        View all technologies <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>
 

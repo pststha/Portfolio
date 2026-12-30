@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set_global matched_logo = "" %}
+{% set_global matched_dark = "" %}
+{% set_global matched_cat = "" %}
+{% set_global matched_note = "" %}
+{% for item in config.extra.tech_stack %}
+  {% if item.terms is defined and term.slug in item.terms %}
+    {% set_global matched_logo = item.logo %}
+    {% if item.dark_mode is defined %}
+      {% set_global matched_dark = item.dark_mode %}
+    {% endif %}
+    {% set_global matched_cat = item.category %}
+    {% set_global matched_note = item.note %}
+  {% endif %}
+{% endfor %}
+
+<section class="subpage-hero" id="top">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ get_url(path='/', trailing_slash=true) }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ get_url(path='technologies') }}">Technologies</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ term.name }}</span>
+    </nav>
+
+    <div class="tech-single-header">
+      {% if matched_logo != "" %}
+        <div class="tech-single-logo-frame">
+          <img
+            src="{{ get_url(path=matched_logo) }}"
+            alt="{{ term.name }} logo"
+            width="44"
+            height="44"
+            class="tech-logo{% if matched_dark != '' %} tech-logo--{{ matched_dark }}{% endif %}"
+          >
+        </div>
+      {% endif %}
+      <div>
+        {% if matched_cat != "" %}
+          <span class="eyebrow">{{ matched_cat }}</span>
+        {% endif %}
+        <h1 class="subpage-title">{{ term.name }}</h1>
+      </div>
+    </div>
+
+    <p class="subpage-lead">
+      {% if matched_note != "" %}{{ matched_note }} — {% endif %}
+      {{ term.pages | length }} {% if term.pages | length == 1 %}production entry{% else %}production entries{% endif %} tagged with {{ term.name }}.
+    </p>
+
+    <div class="meta-chips">
+      <a href="{{ get_url(path='technologies') }}" class="text-link"><span aria-hidden="true">←</span> All technologies</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="entry-list">
+      {% for page in term.pages %}
+        <article class="entry-row spotlight-card" data-reveal>
+          <div class="entry-period">
+            {% if page.extra.period is defined %}
+              {{ page.extra.period }}
+            {% elif page.date %}
+              {{ page.date | date(format="%Y-%m-%d") }}
+            {% endif %}
+          </div>
+          <div class="entry-main">
+            {% if page.extra.category is defined %}
+              <span class="eyebrow">{{ page.extra.category }}</span>
+            {% elif page.extra.company is defined %}
+              <span class="eyebrow">{{ page.extra.company }}</span>
+            {% endif %}
+            <h2 class="entry-title">
+              <a href="{{ page.permalink }}">{{ page.title }}</a>
+            </h2>
+            {% if page.description %}
+              <p class="entry-desc">{{ page.description }}</p>
+            {% endif %}
+          </div>
+          <div class="entry-action">
+            <a href="{{ page.permalink }}" class="card-link">View details <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}
